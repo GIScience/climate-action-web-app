@@ -40,7 +40,7 @@ describe('Search', () => {
     it('should add a marker when clicking on a suggestion and change the map center', () => {
         cy.get('.search-locations').type('Berlin')
         cy.wait('@openRouteServiceSearchRequest')
-        let initialCenter
+        let initialCenter: { lng: number; lat: number }
         cy.window().then(win => {
             expect(win.map).to.exist
             initialCenter = win.map.getCenter()

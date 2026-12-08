@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core'
 import { Router } from '@angular/router'
+import { environment } from '@environments/environment'
 import { TranslocoService } from '@jsverse/transloco'
 import bbox from '@turf/bbox'
 import type { Point } from 'geojson'
@@ -18,7 +19,6 @@ import type {
     PopupOptions
 } from 'maplibre-gl'
 import { LngLatBounds, Popup } from 'maplibre-gl'
-import { environment } from 'src/environments/environment'
 import { formatShortUUID } from '../computations-index/computation-format.utils'
 import { AoiFeatureProperties, SearchCentroidCollection } from '../computations-index/computation.interface'
 import { computationRouteCommands } from '../share/share.service'

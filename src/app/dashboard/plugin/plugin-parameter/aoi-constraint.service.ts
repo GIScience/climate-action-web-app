@@ -10,9 +10,9 @@ import {
     Plugin
 } from '@app/dashboard/plugin/plugin.interface'
 import { resolveLocalizedName } from '@app/utils/localized-name.utils'
+import { environment } from '@environments/environment'
 import type { FeatureCollection, Feature as GeoJSONFeature, Geometry, MultiPolygon, Polygon } from 'geojson'
 import { catchError, of, retry, Subject, Subscription } from 'rxjs'
-import { environment } from 'src/environments/environment'
 
 export type AoiViolationKind = 'area' | 'outside-region' | 'not-allowed-boundary' | 'load-failed' | 'loading'
 

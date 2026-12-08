@@ -3,7 +3,6 @@
     "compileOnSave": false,
     "compilerOptions": {
         "resolveJsonModule": true,
-        "baseUrl": "./",
         "outDir": "./dist/out-tsc",
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
@@ -22,9 +21,9 @@
         "skipLibCheck": true,
         "types": ["geojson", "json-schema", "node", "remarkable", "vitest/globals"],
         "paths": {
-            "@app/*": ["src/app/*"],
-            "@environments/*": ["src/environments/*"],
-            "@shared/*": ["src/app/shared/*"]
+            "@app/*": ["./src/app/*"],
+            "@environments/*": ["./src/environments/*"],
+            "@shared/*": ["./src/app/shared/*"]
         },
         "noUnusedLocals": true,
         "noUnusedParameters": true
