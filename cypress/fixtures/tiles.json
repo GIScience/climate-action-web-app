@@ -16,7 +16,7 @@
     "tile_schema": "shortbread@1.0",
     "tile_type": "vector",
     "tilejson": "3.0.0",
-    "tiles": ["/tiles/osm/{z}/{x}/{y}"],
+    "tiles": ["/tiles/osm-vector/{z}/{x}/{y}"],
     "type": "overlay",
     "vector_layers": [
         {

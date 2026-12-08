@@ -1283,16 +1283,19 @@ export class MapService {
 
     private async buildOsmStyle(theme: 'colorful' | 'gray'): Promise<StyleSpecification> {
         const baseUrl = 'https://tiles.versatiles.org'
-        // Pre-fetched (and cached) so osm() inlines absolute tile URLs and can check landcover support.
-        const osmTiles = await fetchTileJSON(`${baseUrl}/tiles/osm/tiles.json`)
+        // Pre-fetched (and cached) so osm() inlines absolute tile URLs.
+        const [osmTiles, landcoverTiles] = await Promise.all([
+            fetchTileJSON(`${baseUrl}/tiles/osm-vector/tiles.json`),
+            fetchTileJSON(`${baseUrl}/tiles/landcover-vector/tiles.json`).catch(() => undefined)
+        ])
         return osm({
-            urls: { base: baseUrl, osm: osmTiles },
+            urls: { base: baseUrl, osm: osmTiles, landcover: landcoverTiles },
             theme,
             // Shared Mercator baseline with the ESRI raster; MapGlobeUtils alone opts main maps into globe.
             projection: 'mercator',
             text: { language: this.translocoService.getActiveLang() === 'de' ? 'de' : 'en' },
-            // ESA WorldCover at low zooms, only when the tileset carries it
-            features: { landcover: osm.supportsLandcover(osmTiles) }
+            // ESA WorldCover under OSM: fills the land OSM leaves blank at low zooms
+            features: { landcover: !!landcoverTiles }
         }) as StyleSpecification
     }
 

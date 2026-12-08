@@ -2267,8 +2267,17 @@ const OGC_FEATURES_PATTERN =
 const GEOJSON_HEADERS = { 'content-type': 'application/geo+json' }
 
 export const stubMapNetwork = () => {
-    cy.intercept('https://tiles.versatiles.org/tiles/osm/tiles.json', { fixture: 'tiles.json' }).as('tileJson')
-    cy.intercept('https://tiles.versatiles.org/tiles/osm/*/*/*', { statusCode: 204 })
+    cy.intercept('https://tiles.versatiles.org/tiles/osm-vector/tiles.json', { fixture: 'tiles.json' }).as('tileJson')
+    cy.intercept('https://tiles.versatiles.org/tiles/osm-vector/*/*/*', { statusCode: 204 })
+    cy.intercept('https://tiles.versatiles.org/tiles/landcover-vector/tiles.json', {
+        body: {
+            tilejson: '3.0.0',
+            tiles: ['/tiles/landcover-vector/{z}/{x}/{y}'],
+            maxzoom: 10,
+            vector_layers: [{ id: 'landcover', fields: { kind: 'String' }, minzoom: 0, maxzoom: 10 }]
+        }
+    })
+    cy.intercept('https://tiles.versatiles.org/tiles/landcover-vector/*/*/*', { statusCode: 204 })
     cy.intercept('https://tiles.versatiles.org/assets/**', { statusCode: 204 })
     cy.intercept('https://server.arcgisonline.com/**', { statusCode: 204 })
 
