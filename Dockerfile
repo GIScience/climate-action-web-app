@@ -1,6 +1,6 @@
 FROM node:24-slim AS build
 
-ARG PNPM_VERSION=12.16.1
+ARG PNPM_VERSION=12.26.0
 
 WORKDIR /ca-web-app
 
