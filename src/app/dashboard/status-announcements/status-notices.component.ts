@@ -1,4 +1,13 @@
-import { Component, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core'
+import {
+    ChangeDetectionStrategy,
+    Component,
+    OnDestroy,
+    computed,
+    effect,
+    inject,
+    signal,
+    untracked
+} from '@angular/core'
 import { LucideChevronLeft, LucideChevronRight, LucideExternalLink } from '@lucide/angular'
 import { StatusAnnouncementsService } from './status-announcements.service'
 
@@ -12,6 +21,7 @@ const CYCLE_MS = 7000
         '(mouseenter)': 'pause()',
         '(mouseleave)': 'resume()'
     },
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [LucideChevronLeft, LucideChevronRight, LucideExternalLink]
 })
 export class StatusNoticesComponent implements OnDestroy {

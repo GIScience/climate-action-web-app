@@ -1,4 +1,4 @@
-import { HttpClient, HttpClientModule } from '@angular/common/http'
+import { HttpClient } from '@angular/common/http'
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing'
 import { MapArtifactManagerService } from '@app/dashboard/map/map-artifact-manager.service'
 import { MapService } from '@app/dashboard/map/map.service'
@@ -30,7 +30,7 @@ describe('VectorComponent', () => {
         } as unknown as Mocked<MapArtifactManagerService>
 
         TestBed.configureTestingModule({
-            imports: [VectorComponent, HttpClientModule],
+            imports: [VectorComponent],
             providers: [
                 {
                     provide: HttpClient,

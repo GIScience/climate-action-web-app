@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit, inject } from '@angular/core'
 import { Artifact, ArtifactEntity } from '@app/dashboard/artifact/artifact.interface'
 import { MapArtifactManagerService } from '@app/dashboard/map/map-artifact-manager.service'
 import { MapService } from '@app/dashboard/map/map.service'
@@ -7,6 +7,7 @@ import { MapService } from '@app/dashboard/map/map.service'
     selector: 'app-raster',
     imports: [],
     templateUrl: './raster.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./raster.component.scss']
 })
 export class RasterComponent implements OnInit, OnDestroy {

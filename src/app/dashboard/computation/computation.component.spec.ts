@@ -1,4 +1,5 @@
-import { HttpClientModule } from '@angular/common/http'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, discardPeriodicTasks, fakeAsync, flush, TestBed, tick } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { NoopAnimationsModule } from '@angular/platform-browser/animations'
@@ -133,8 +134,10 @@ describe('ComputationComponent', () => {
         }
 
         await TestBed.configureTestingModule({
-            imports: [ComputationsIndexComponent, NoopAnimationsModule, HttpClientModule, getTranslocoTestingModule()],
+            imports: [ComputationsIndexComponent, NoopAnimationsModule, getTranslocoTestingModule()],
             providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
                 { provide: PluginService, useValue: mockPluginService },
                 { provide: StorageService, useValue: mockStorageService },
                 { provide: ArtifactService, useValue: mockArtifactService },

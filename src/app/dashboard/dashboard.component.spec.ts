@@ -1,4 +1,5 @@
-import { HttpClientModule } from '@angular/common/http'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RouterModule } from '@angular/router'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
@@ -25,12 +26,13 @@ describe('DashboardComponent', () => {
             imports: [
                 ComputationComponent,
                 DashboardComponent,
-                HttpClientModule,
                 ArtifactComponent,
                 RouterModule.forRoot([]),
                 getTranslocoTestingModule()
             ],
             providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
                 { provide: MapService, useValue: mockMapService },
                 { provide: ToastrService, useClass: MockToastrService },
                 provideTippyLoader(() => import('tippy.js')),

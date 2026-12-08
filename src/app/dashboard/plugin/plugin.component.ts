@@ -1,6 +1,15 @@
 import { animate, state, style, transition, trigger } from '@angular/animations'
 import { CommonModule } from '@angular/common'
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, TemplateRef, ViewChild, inject } from '@angular/core'
+import {
+    AfterViewInit,
+    ChangeDetectionStrategy,
+    ChangeDetectorRef,
+    Component,
+    OnDestroy,
+    TemplateRef,
+    ViewChild,
+    inject
+} from '@angular/core'
 import { MatDialog } from '@angular/material/dialog'
 import { MatTabsModule } from '@angular/material/tabs'
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router'
@@ -76,6 +85,7 @@ import { PluginService } from './plugin.service'
         TranslocoModule,
         RouterOutlet
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     animations: [
         trigger('accordion', [
             state(

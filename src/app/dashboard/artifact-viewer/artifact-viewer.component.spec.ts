@@ -1,4 +1,5 @@
-import { HttpClientModule } from '@angular/common/http'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
@@ -12,8 +13,10 @@ describe('ArtifactViewerComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [ArtifactViewerComponent, HttpClientModule, getTranslocoTestingModule()],
+            imports: [ArtifactViewerComponent, getTranslocoTestingModule()],
             providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
                 ArtifactService,
                 provideTippyLoader(() => import('tippy.js')),
                 provideTippyConfig({

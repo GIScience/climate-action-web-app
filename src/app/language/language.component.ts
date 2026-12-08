@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core'
 import { DateAdapter } from '@angular/material/core'
 import { TranslocoService } from '@jsverse/transloco'
 import { LucideLanguages } from '@lucide/angular'
@@ -11,6 +11,7 @@ import { getDateFnsLocale, updateActiveDateFnsLocale } from '../utils/locale.uti
     selector: 'app-language',
     imports: [LucideLanguages, DropdownMenuDirective],
     templateUrl: './language.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './language.component.scss'
 })
 export class LanguageComponent {

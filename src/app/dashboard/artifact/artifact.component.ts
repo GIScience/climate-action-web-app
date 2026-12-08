@@ -1,5 +1,6 @@
 import {
     AfterViewInit,
+    ChangeDetectionStrategy,
     ChangeDetectorRef,
     Component,
     Input,
@@ -24,6 +25,7 @@ import { ArtifactService } from './artifact.service'
     templateUrl: './artifact.component.html',
     styleUrls: ['./artifact.component.scss'],
     imports: [MatExpansionModule, NgScrollbarModule, TranslocoModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     encapsulation: ViewEncapsulation.None
 })
 export class ArtifactComponent implements OnInit, AfterViewInit, OnDestroy {

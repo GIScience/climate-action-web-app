@@ -1,4 +1,4 @@
-import { HttpClient, HttpClientModule } from '@angular/common/http'
+import { HttpClient } from '@angular/common/http'
 import { TestBed } from '@angular/core/testing'
 import { firstValueFrom, of } from 'rxjs'
 import { Mock } from 'vitest'
@@ -20,7 +20,6 @@ describe('StoreService', () => {
         }
 
         TestBed.configureTestingModule({
-            imports: [HttpClientModule],
             providers: [
                 {
                     provide: HttpClient,

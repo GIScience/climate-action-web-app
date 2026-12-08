@@ -49,7 +49,7 @@ describe('pluginService', () => {
 
         cy.get('canvas.maplibregl-canvas').click(1000, 300)
 
-        cy.get('formly-form label.mdc-label').should('contain.text', 'Boolean Input')
+        cy.get('formly-form label span.mdc-label').should('contain.text', 'Boolean Input')
 
         cy.get('button.optional-attributes-button').click()
 

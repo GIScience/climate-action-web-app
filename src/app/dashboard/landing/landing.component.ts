@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common'
-import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core'
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core'
 import { RouterModule } from '@angular/router'
 import { getDateFnsLocale } from '@app/utils/locale.utils'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
@@ -31,6 +31,7 @@ let cachedDiscoveries: SearchEntry[] = []
     selector: 'app-landing',
     imports: [CommonModule, RouterModule, LucideDynamicIcon, PluginCatalogComponent, TranslocoModule],
     templateUrl: './landing.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './landing.component.scss'
 })
 export class LandingComponent implements OnInit {

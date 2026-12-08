@@ -1,10 +1,11 @@
-import { Component } from '@angular/core'
+import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { FieldType, FormlyField, FormlyValidationMessage } from '@ngx-formly/core'
 
 @Component({
     selector: 'app-formly-object-type',
     templateUrl: 'object.type.component.html',
     styleUrls: ['object.type.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormlyField, FormlyValidationMessage]
 })
 export class ObjectTypeComponent extends FieldType {}

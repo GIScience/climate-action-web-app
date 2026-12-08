@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common'
 import {
+    ChangeDetectionStrategy,
     Component,
     ElementRef,
     inject,
@@ -163,6 +164,7 @@ interface BannerState {
             }
         }
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     encapsulation: ViewEncapsulation.None
 })
 export class PluginParameterComponent implements OnInit, OnChanges, OnDestroy {

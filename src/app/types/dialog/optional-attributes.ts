@@ -1,4 +1,4 @@
-import { Component, DoCheck, ViewContainerRef, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, DoCheck, ViewContainerRef, inject } from '@angular/core'
 import { MatDialog } from '@angular/material/dialog'
 import { TranslocoModule } from '@jsverse/transloco'
 import { LucideListTodo } from '@lucide/angular'
@@ -8,6 +8,7 @@ import { DialogWindowComponent } from './dialog-window.component'
     selector: 'app-optional-attributes-type',
     templateUrl: './optional-attributes.type.component.html',
     styleUrls: ['./optional-attributes.type.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [LucideListTodo, TranslocoModule]
 })
 export class OptionalAttributesTypeComponent extends FieldType implements DoCheck {

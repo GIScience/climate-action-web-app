@@ -1,4 +1,5 @@
-import { HttpClientModule } from '@angular/common/http'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { MapService } from '@app/dashboard/map/map.service'
 import * as maplibregl from 'maplibre-gl'
@@ -16,8 +17,12 @@ describe('RasterComponent', () => {
         } as unknown as Mocked<MapService>
 
         await TestBed.configureTestingModule({
-            imports: [RasterComponent, HttpClientModule],
-            providers: [{ provide: MapService, useValue: mapServiceSpy }]
+            imports: [RasterComponent],
+            providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
+                { provide: MapService, useValue: mapServiceSpy }
+            ]
         }).compileComponents()
 
         fixture = TestBed.createComponent(RasterComponent)

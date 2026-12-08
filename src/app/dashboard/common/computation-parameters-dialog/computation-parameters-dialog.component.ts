@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common'
-import { Component, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core'
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
 import { TranslocoModule } from '@jsverse/transloco'
 import { LucideX } from '@lucide/angular'
@@ -21,6 +21,7 @@ export interface ComputationParametersDialogData {
     selector: 'app-computation-parameters-dialog',
     imports: [NgClass, TranslocoModule, LucideX, NgScrollbarModule],
     templateUrl: './computation-parameters-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './computation-parameters-dialog.component.scss'
 })
 export class ComputationParametersDialogComponent {

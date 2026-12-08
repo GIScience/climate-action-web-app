@@ -1,4 +1,5 @@
-import { HttpClientTestingModule } from '@angular/common/http/testing'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { NoopAnimationsModule } from '@angular/platform-browser/animations'
@@ -120,12 +121,13 @@ describe('ComputationsIndexComponent', () => {
         await TestBed.configureTestingModule({
             imports: [
                 ComputationsIndexComponent,
-                HttpClientTestingModule,
                 NoopAnimationsModule,
                 RouterModule.forRoot([]),
                 getTranslocoTestingModule()
             ],
             providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
                 { provide: PluginService, useValue: mockPluginService },
                 { provide: StorageService, useValue: mockStorageService },
                 { provide: ArtifactService, useValue: mockArtifactService },

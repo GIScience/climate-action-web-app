@@ -21,7 +21,7 @@ test_unit_and_lint:
             - .pnpm-store
         policy: pull-push
     image:
-        name: node:22-alpine
+        name: node:24-alpine
     variables:
         NODE_OPTIONS: '--no-warnings'
         CYPRESS_INSTALL_BINARY: '0'
@@ -191,7 +191,7 @@ test_dependency_audit:
     rules:
         - !reference [build_staging, rules]
     image:
-        name: node:22-alpine
+        name: node:24-alpine
     before_script:
         - npm install -g pnpm@${PNPM_VERSION}
         - apk add --no-cache jq

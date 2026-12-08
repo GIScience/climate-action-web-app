@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core'
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, Input, ViewChild } from '@angular/core'
 import { convertToTitleCase } from '@app/utils/artifact.utils'
 import { NgScrollbar } from 'ngx-scrollbar'
 import { ContinuousLegendItem, DiscreteLegendItem, LegendObject } from '../artifact.interface'
@@ -9,6 +9,7 @@ let colormapsModule: Promise<typeof import('../../../../assets/scripts/js-colorm
     selector: 'app-legend',
     imports: [NgScrollbar],
     templateUrl: './legend.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./legend.component.scss']
 })
 export class LegendComponent implements AfterViewInit {

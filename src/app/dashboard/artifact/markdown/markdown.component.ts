@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http'
-import { Component, Input, OnInit, ViewEncapsulation, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, Input, OnInit, ViewEncapsulation, inject } from '@angular/core'
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser'
 import { Remarkable } from 'remarkable'
 
@@ -8,6 +8,7 @@ import { Remarkable } from 'remarkable'
     imports: [],
     templateUrl: './markdown.component.html',
     styleUrls: ['./markdown.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     encapsulation: ViewEncapsulation.None
 })
 export class MarkdownComponent implements OnInit {

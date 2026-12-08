@@ -1,6 +1,7 @@
 import { CommonModule, NgClass } from '@angular/common'
 import {
     afterRenderEffect,
+    ChangeDetectionStrategy,
     Component,
     computed,
     DestroyRef,
@@ -70,6 +71,7 @@ import { mapDatabaseComputation } from './computation.mapper'
     ],
     templateUrl: './computations-index.component.html',
     styleUrl: './computations-index.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [ComputationSearchService, ComputationSyncService]
 })
 export class ComputationsIndexComponent implements OnInit {

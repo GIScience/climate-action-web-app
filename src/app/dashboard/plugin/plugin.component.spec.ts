@@ -1,4 +1,5 @@
-import { HttpClientModule } from '@angular/common/http'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RouterModule } from '@angular/router'
 import { processSourceUrls } from '@app/utils/source.utils'
@@ -55,14 +56,10 @@ describe('PluginComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [
-                HttpClientModule,
-                PluginComponent,
-                RouterModule.forRoot([]),
-                getTranslocoTestingModule(),
-                ToastrModule.forRoot()
-            ],
+            imports: [PluginComponent, RouterModule.forRoot([]), getTranslocoTestingModule(), ToastrModule.forRoot()],
             providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
                 provideTippyLoader(() => import('tippy.js')),
                 provideTippyConfig({
                     defaultVariation: 'tooltip',

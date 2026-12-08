@@ -1,4 +1,5 @@
-import { HttpClientModule } from '@angular/common/http'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ElementRef, QueryList } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { SafeUrl } from '@angular/platform-browser'
@@ -156,8 +157,10 @@ describe('ReportComponent', () => {
         pluginService = {} as Mocked<MockPluginService>
 
         await TestBed.configureTestingModule({
-            imports: [ReportComponent, HttpClientModule, NoopAnimationsModule, getTranslocoTestingModule()],
+            imports: [ReportComponent, NoopAnimationsModule, getTranslocoTestingModule()],
             providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
                 { provide: ToastrService, useClass: MockToastrService },
                 { provide: ReportService, useValue: reportService },
                 { provide: ExportPDFService, useValue: exportPDFService },

@@ -1,4 +1,14 @@
-import { AfterViewInit, Component, ElementRef, inject, Input, OnDestroy, OnInit, ViewChild } from '@angular/core'
+import {
+    AfterViewInit,
+    ChangeDetectionStrategy,
+    Component,
+    ElementRef,
+    inject,
+    Input,
+    OnDestroy,
+    OnInit,
+    ViewChild
+} from '@angular/core'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 import type { Data, Layout, PlotlyInstance } from 'plotly.js-strict-dist'
 import { Subscription } from 'rxjs'
@@ -17,6 +27,7 @@ function removeInjectedMaplibreStyles() {
     selector: 'app-plotly-chart',
     templateUrl: './plotly-chart.component.html',
     styleUrls: ['./plotly-chart.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslocoModule]
 })
 export class PlotlyChartComponent implements OnInit, AfterViewInit, OnDestroy {

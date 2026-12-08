@@ -1,6 +1,7 @@
 import { ConnectedPosition, OverlayConfig } from '@angular/cdk/overlay'
 import { CommonModule } from '@angular/common'
 import {
+    ChangeDetectionStrategy,
     Component,
     DestroyRef,
     ElementRef,
@@ -82,6 +83,7 @@ const isKnownConcern = (concern: string): concern is Concern => Object.hasOwn(CO
     selector: 'app-plugin-catalog',
     templateUrl: './plugin-catalog.component.html',
     styleUrls: ['./plugin-catalog.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
         DropdownMenuDirective,

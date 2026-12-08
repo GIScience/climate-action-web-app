@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core'
 import { MatButtonModule } from '@angular/material/button'
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog'
 import { TranslocoModule } from '@jsverse/transloco'
@@ -18,6 +18,7 @@ export interface RegionChoiceDialogData {
     selector: 'app-region-choice-dialog',
     imports: [MatDialogModule, MatButtonModule, LucideChevronRight, LucideX, TranslocoModule],
     templateUrl: './region-choice-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./region-choice-dialog.component.scss']
 })
 export class RegionChoiceDialogComponent {

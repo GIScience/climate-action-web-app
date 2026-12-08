@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnDestroy, OnInit, inject, signal } from '@angular/core'
+import { ChangeDetectionStrategy, Component, DestroyRef, OnDestroy, OnInit, inject, signal } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { MatDialog } from '@angular/material/dialog'
 import { ActivatedRoute, Params, Router } from '@angular/router'
@@ -59,6 +59,7 @@ type DetailState = 'loading' | 'ready' | 'not-found' | 'error'
         ComputationComponent
     ],
     templateUrl: './computation-detail.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './computation-detail.component.scss'
 })
 export class ComputationDetailComponent implements OnInit, OnDestroy {

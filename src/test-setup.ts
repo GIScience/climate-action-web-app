@@ -102,6 +102,16 @@ Element.prototype.animate = vi.fn(() => ({
     options?: number | KeyframeAnimationOptions | undefined
 ) => Animation
 
+// jsdom has no IntersectionObserver (ngx-scrollbar creates one for its reachedBottom events)
+globalThis.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+        return []
+    }
+} as unknown as typeof IntersectionObserver
+
 // Expected noise from jsdom's missing canvas support and from error paths under test
 const SILENCED_CONSOLE_ERRORS = [
     'URL.createObjectURL',

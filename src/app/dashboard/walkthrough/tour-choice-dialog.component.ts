@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core'
 import { MatButtonModule } from '@angular/material/button'
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog'
 import { TranslocoModule } from '@jsverse/transloco'
@@ -15,6 +15,7 @@ export enum TourChoice {
     selector: 'app-tour-choice-dialog',
     imports: [MatDialogModule, MatButtonModule, LucideInfo, LucideLogIn, LucidePlay, LucideX, TranslocoModule],
     templateUrl: './tour-choice-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./tour-choice-dialog.component.scss']
 })
 export class TourChoiceDialogComponent {

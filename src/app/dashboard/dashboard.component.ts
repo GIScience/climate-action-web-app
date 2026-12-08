@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common'
 import {
+    ChangeDetectionStrategy,
     Component,
     ElementRef,
     HostListener,
@@ -28,6 +29,7 @@ import { SearchComponent } from './search/search.component'
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
         ArtifactViewerComponent,

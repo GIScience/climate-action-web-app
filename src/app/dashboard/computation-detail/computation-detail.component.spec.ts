@@ -1,4 +1,5 @@
-import { HttpClientTestingModule } from '@angular/common/http/testing'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, discardPeriodicTasks, fakeAsync, flush, TestBed, tick } from '@angular/core/testing'
 import { MatDialog } from '@angular/material/dialog'
 import { By } from '@angular/platform-browser'
@@ -165,12 +166,13 @@ describe('ComputationDetailComponent', () => {
         await TestBed.configureTestingModule({
             imports: [
                 ComputationDetailComponent,
-                HttpClientTestingModule,
                 NoopAnimationsModule,
                 RouterModule.forRoot([]),
                 TranslocoTestingModule.forRoot({ langs: { en: {}, de: {} }, translocoConfig: { defaultLang: 'en' } })
             ],
             providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
                 { provide: ActivatedRoute, useValue: routeStub },
                 { provide: PluginService, useValue: mockPluginService },
                 { provide: StorageService, useValue: mockStorageService },

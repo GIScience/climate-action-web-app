@@ -1,4 +1,5 @@
-import { HttpClientModule } from '@angular/common/http'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { ReactiveFormsModule } from '@angular/forms'
 import { MatExpansionModule } from '@angular/material/expansion'
@@ -66,7 +67,6 @@ describe('PluginParameterComponent', () => {
                 MatExpansionModule,
                 PluginParameterComponent,
                 ReactiveFormsModule,
-                HttpClientModule,
                 getTranslocoTestingModule({
                     langs: {
                         en: {
@@ -86,6 +86,8 @@ describe('PluginParameterComponent', () => {
                 })
             ],
             providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
                 { provide: ToastrService, useClass: MockToastrService },
                 provideTippyLoader(() => import('tippy.js')),
                 provideTippyConfig({

@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common'
 import { HttpClient } from '@angular/common/http'
-import { Component, Input, OnInit, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core'
 import { Papa } from 'ngx-papaparse'
 
 @Component({
     selector: 'app-table',
     imports: [CommonModule],
     templateUrl: './table.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./table.component.scss']
 })
 export class TableComponent implements OnInit {

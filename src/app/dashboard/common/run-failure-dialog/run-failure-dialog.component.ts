@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core'
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core'
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
 import { environment } from '@environments/environment'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
@@ -16,6 +16,7 @@ export interface RunFailureDialogData {
     selector: 'app-run-failure-dialog',
     imports: [TranslocoModule, LucideCheck, LucideCopy, LucideMail, LucideX],
     templateUrl: './run-failure-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './run-failure-dialog.component.scss'
 })
 export class RunFailureDialogComponent {

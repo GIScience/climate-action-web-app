@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core'
 import { MatButtonModule } from '@angular/material/button'
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
@@ -10,6 +10,7 @@ import { ToastrService } from 'ngx-toastr'
     selector: 'app-dialog-window',
     imports: [FormlyField, MatDialogModule, MatButtonModule, LucideX, NgScrollbarModule, TranslocoModule],
     templateUrl: './dialog-window.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./dialog-window.component.scss']
 })
 export class DialogWindowComponent {

@@ -1,4 +1,4 @@
-import { HttpClient, HttpClientModule } from '@angular/common/http'
+import { HttpClient } from '@angular/common/http'
 import { TestBed } from '@angular/core/testing'
 import { of } from 'rxjs'
 import { Mock } from 'vitest'
@@ -120,7 +120,7 @@ describe('PluginService', () => {
         }
 
         TestBed.configureTestingModule({
-            imports: [HttpClientModule, getTranslocoTestingModule()],
+            imports: [getTranslocoTestingModule()],
             providers: [
                 {
                     provide: HttpClient,

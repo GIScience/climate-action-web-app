@@ -1,4 +1,4 @@
-import { Component, OnDestroy, computed, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject } from '@angular/core'
 import { RunSyncService, SyncState } from '@app/persistence/run-sync.service'
 import { TranslocoModule } from '@jsverse/transloco'
 import {
@@ -47,6 +47,7 @@ const SYNC_BADGES: Partial<Record<SyncState, { icon: LucideIcon; labelKey: strin
         TippyDirective
     ],
     templateUrl: './account.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './account.component.scss'
 })
 export class AccountComponent implements OnDestroy {

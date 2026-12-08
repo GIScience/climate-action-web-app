@@ -1,4 +1,5 @@
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing'
+import { provideHttpClient } from '@angular/common/http'
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { Router } from '@angular/router'
 import { environment } from '@environments/environment'
@@ -43,8 +44,10 @@ describe('PluginCatalogComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [HttpClientTestingModule, PluginCatalogComponent, getTranslocoTestingModule()],
+            imports: [PluginCatalogComponent, getTranslocoTestingModule()],
             providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
                 { provide: MapService, useValue: { removeFocusedLayer: vi.fn(), removeComputeLayers: vi.fn() } },
                 { provide: ArtifactViewerService, useValue: { closeArtifactViewer: vi.fn() } },
                 { provide: MapArtifactManagerService, useValue: { clearTransientArtifacts: vi.fn() } },

@@ -1,10 +1,11 @@
-import { AfterViewInit, Component, inject } from '@angular/core'
+import { AfterViewInit, ChangeDetectionStrategy, Component, inject } from '@angular/core'
 import { MapService } from './map.service'
 
 @Component({
     selector: 'app-map',
     templateUrl: './map.component.html',
     styleUrls: ['./map.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 export class MapComponent implements AfterViewInit {

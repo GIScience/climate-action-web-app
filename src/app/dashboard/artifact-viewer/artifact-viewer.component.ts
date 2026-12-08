@@ -1,5 +1,5 @@
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop'
-import { Component, DestroyRef, inject } from '@angular/core'
+import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { TranslocoModule } from '@jsverse/transloco'
 import { LucideGripHorizontal, LucideX } from '@lucide/angular'
@@ -20,6 +20,7 @@ import { ArtifactViewerService } from './artifact-viewer.service'
         TranslocoModule
     ],
     templateUrl: './artifact-viewer.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './artifact-viewer.component.scss'
 })
 export class ArtifactViewerComponent {

@@ -1,4 +1,4 @@
-import { HttpClient, HttpClientModule } from '@angular/common/http'
+import { HttpClient } from '@angular/common/http'
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { of } from 'rxjs'
@@ -17,7 +17,7 @@ describe('TableComponent', () => {
         } as unknown as Mocked<HttpClient>
 
         TestBed.configureTestingModule({
-            imports: [TableComponent, HttpClientModule],
+            imports: [TableComponent],
             providers: [
                 {
                     provide: HttpClient,

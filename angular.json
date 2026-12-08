@@ -60,6 +60,7 @@
                             "cross-fetch",
                             "isomorphic-form-data"
                         ],
+                        "externalDependencies": ["marked-katex-extension"],
                         "browser": "src/main.ts"
                     },
                     "configurations": {

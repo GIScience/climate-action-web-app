@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { HttpClientModule } from '@angular/common/http'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { By } from '@angular/platform-browser'
 import { ImageComponent } from './image.component'
 
@@ -10,7 +11,8 @@ describe('ImageComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [ImageComponent, HttpClientModule]
+            imports: [ImageComponent],
+            providers: [provideHttpClient(), provideHttpClientTesting()]
         })
         fixture = TestBed.createComponent(ImageComponent)
         component = fixture.componentInstance

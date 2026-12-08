@@ -1,5 +1,5 @@
-import { HttpRequest } from '@angular/common/http'
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing'
+import { HttpRequest, provideHttpClient } from '@angular/common/http'
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing'
 import { fakeAsync, TestBed, tick } from '@angular/core/testing'
 import { Plugin } from '@app/dashboard/plugin/plugin.interface'
 import { environment } from '@environments/environment'
@@ -49,8 +49,7 @@ describe('AoiConstraintService', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [HttpClientTestingModule],
-            providers: [AoiConstraintService]
+            providers: [provideHttpClient(), provideHttpClientTesting(), AoiConstraintService]
         })
         service = TestBed.inject(AoiConstraintService)
         httpMock = TestBed.inject(HttpTestingController)

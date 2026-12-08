@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core'
+import { ChangeDetectionStrategy, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core'
 import { convertToTitleCase } from '@app/utils/artifact.utils'
 import type { ChartConfiguration, ChartType, ChartTypeRegistry, TooltipItem } from 'chart.js'
 import { BaseChartDirective } from 'ng2-charts'
@@ -8,6 +8,7 @@ import { Artifact, ChartData } from '../artifact.interface'
     selector: 'app-chart',
     templateUrl: './chart.component.html',
     styleUrls: ['./chart.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [BaseChartDirective]
 })
 export class ChartComponent implements OnInit {

@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common'
-import { AfterViewInit, Component, inject, OnInit } from '@angular/core'
+import { AfterViewInit, ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { MatDateFnsModule } from '@angular/material-date-fns-adapter'
 import { MatDialogModule } from '@angular/material/dialog'
@@ -25,6 +25,7 @@ import { MobileWarningComponent } from './mobile-warning/mobile-warning.componen
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatInputModule,
         NgOptimizedImage,

@@ -1,4 +1,5 @@
-import { HttpClientTestingModule } from '@angular/common/http/testing'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RouterModule } from '@angular/router'
 import { ToastrService } from 'ngx-toastr'
@@ -12,8 +13,12 @@ describe('LandingComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [HttpClientTestingModule, LandingComponent, RouterModule.forRoot([]), getTranslocoTestingModule()],
-            providers: [{ provide: ToastrService, useClass: MockToastrService }]
+            imports: [LandingComponent, RouterModule.forRoot([]), getTranslocoTestingModule()],
+            providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
+                { provide: ToastrService, useClass: MockToastrService }
+            ]
         }).compileComponents()
 
         fixture = TestBed.createComponent(LandingComponent)

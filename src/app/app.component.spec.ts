@@ -1,4 +1,5 @@
-import { HttpClientTestingModule } from '@angular/common/http/testing'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RouterTestingModule } from '@angular/router/testing'
@@ -30,9 +31,11 @@ describe('AppComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [HttpClientTestingModule, RouterTestingModule, AppComponent, getTranslocoTestingModule()],
+            imports: [RouterTestingModule, AppComponent, getTranslocoTestingModule()],
             schemas: [CUSTOM_ELEMENTS_SCHEMA],
             providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
                 { provide: ArtifactViewerService, useValue: mockArtifactViewerService },
                 { provide: MapService, useValue: mockMapService },
                 { provide: ReportService, useValue: mockReportService },

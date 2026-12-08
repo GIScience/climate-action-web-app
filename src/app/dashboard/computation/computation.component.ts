@@ -1,6 +1,7 @@
 import { animate, state, style, transition, trigger } from '@angular/animations'
 import { CommonModule } from '@angular/common'
 import {
+    ChangeDetectionStrategy,
     Component,
     EventEmitter,
     Input,
@@ -71,6 +72,7 @@ const DEFAULT_TAGS = {
         ])
     ],
     templateUrl: './computation.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./computation.component.scss']
 })
 export class ComputationComponent implements OnInit, OnChanges, OnDestroy {

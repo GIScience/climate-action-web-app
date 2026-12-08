@@ -1,4 +1,5 @@
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing'
+import { provideHttpClient } from '@angular/common/http'
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing'
 import { fakeAsync, TestBed, tick } from '@angular/core/testing'
 import { environment } from '@environments/environment'
 import { ToastrService } from 'ngx-toastr'
@@ -44,8 +45,13 @@ describe('StatusAnnouncementsService', () => {
     beforeEach(() => {
         environment.fallbackSchedulesUrl = fallbackUrl
         TestBed.configureTestingModule({
-            imports: [HttpClientTestingModule, getTranslocoTestingModule()],
-            providers: [StatusAnnouncementsService, { provide: ToastrService, useClass: MockToastrService }]
+            imports: [getTranslocoTestingModule()],
+            providers: [
+                provideHttpClient(),
+                provideHttpClientTesting(),
+                StatusAnnouncementsService,
+                { provide: ToastrService, useClass: MockToastrService }
+            ]
         })
         service = TestBed.inject(StatusAnnouncementsService)
         httpMock = TestBed.inject(HttpTestingController)

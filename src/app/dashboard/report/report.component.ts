@@ -1,5 +1,6 @@
 import { animate, style, transition, trigger } from '@angular/animations'
 import {
+    ChangeDetectionStrategy,
     Component,
     ComponentRef,
     ElementRef,
@@ -38,6 +39,7 @@ import { ReportService } from './report.service'
     ],
     templateUrl: './report.component.html',
     styleUrls: ['./report.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     animations: [
         trigger('reportAnimation', [
             transition(':enter', [
