@@ -17,6 +17,7 @@ RUN pnpm run build:prod
 
 FROM nginx:1.31-alpine-slim AS runtime
 COPY ./conf/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chmod=755 ./conf/40-generate-env-js.sh /docker-entrypoint.d/
 
 COPY --from=build /ca-web-app/dist/browser/ /usr/share/nginx/html/
 
@@ -42,4 +43,3 @@ ENV FALLBACK_SCHEDULES_URL=""
 ENV SUPPORT_EMAIL=""
 
 EXPOSE 80
-CMD ["/bin/sh", "-c", "envsubst < /usr/share/nginx/html/assets/env.template.js > /usr/share/nginx/html/assets/env.js && exec nginx -g 'daemon off;'"]
