@@ -1,4 +1,3 @@
-import { animate, state, style, transition, trigger } from '@angular/animations'
 import { CommonModule } from '@angular/common'
 import {
     ChangeDetectionStrategy,
@@ -64,12 +63,6 @@ const DEFAULT_TAGS = {
         TranslocoModule,
         MarkdownComponent,
         NgScrollbarModule
-    ],
-    animations: [
-        trigger('fadeIn', [
-            state('in', style({ opacity: 1 })),
-            transition(':enter', [style({ opacity: 0 }), animate('250ms ease-in')])
-        ])
     ],
     templateUrl: './computation.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

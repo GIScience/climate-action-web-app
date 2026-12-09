@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { environment } from '@environments/environment'
 import { Account, Models } from 'appwrite'
 import { MockInstance } from 'vitest'
@@ -47,9 +46,7 @@ describe('AppwriteService', () => {
         accountGet = vi.spyOn(Account.prototype, 'get').mockResolvedValue(undefined as never)
         accountDeleteSession = vi.spyOn(Account.prototype, 'deleteSession').mockResolvedValue(undefined as never)
 
-        TestBed.configureTestingModule({
-            imports: [NoopAnimationsModule]
-        })
+        TestBed.configureTestingModule({})
         service = TestBed.inject(AppwriteService)
     })
 

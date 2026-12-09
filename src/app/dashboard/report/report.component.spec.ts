@@ -3,7 +3,6 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ElementRef, QueryList } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { SafeUrl } from '@angular/platform-browser'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
 import { ToastrService } from 'ngx-toastr'
 import { BehaviorSubject, Observable } from 'rxjs'
@@ -157,7 +156,7 @@ describe('ReportComponent', () => {
         pluginService = {} as Mocked<MockPluginService>
 
         await TestBed.configureTestingModule({
-            imports: [ReportComponent, NoopAnimationsModule, getTranslocoTestingModule()],
+            imports: [ReportComponent, getTranslocoTestingModule()],
             providers: [
                 provideHttpClient(),
                 provideHttpClientTesting(),

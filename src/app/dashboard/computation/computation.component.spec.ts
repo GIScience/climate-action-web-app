@@ -2,7 +2,6 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, discardPeriodicTasks, fakeAsync, flush, TestBed, tick } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { ActivatedRoute } from '@angular/router'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
 import { ToastrService } from 'ngx-toastr'
@@ -134,7 +133,7 @@ describe('ComputationComponent', () => {
         }
 
         await TestBed.configureTestingModule({
-            imports: [ComputationsIndexComponent, NoopAnimationsModule, getTranslocoTestingModule()],
+            imports: [ComputationsIndexComponent, getTranslocoTestingModule()],
             providers: [
                 provideHttpClient(),
                 provideHttpClientTesting(),

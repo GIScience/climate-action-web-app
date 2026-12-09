@@ -1,4 +1,3 @@
-import { animate, state, style, transition, trigger } from '@angular/animations'
 import { CommonModule } from '@angular/common'
 import {
     AfterViewInit,
@@ -85,29 +84,7 @@ import { PluginService } from './plugin.service'
         TranslocoModule,
         RouterOutlet
     ],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    animations: [
-        trigger('accordion', [
-            state(
-                'collapsed',
-                style({
-                    height: '0',
-                    overflow: 'hidden',
-                    opacity: '0',
-                    padding: '0'
-                })
-            ),
-            state(
-                'expanded',
-                style({
-                    height: '*',
-                    overflow: 'visible',
-                    opacity: '1'
-                })
-            ),
-            transition('collapsed <=> expanded', animate('300ms ease-in-out'))
-        ])
-    ]
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class PluginComponent implements AfterViewInit, OnDestroy {
     private pluginService = inject(PluginService)

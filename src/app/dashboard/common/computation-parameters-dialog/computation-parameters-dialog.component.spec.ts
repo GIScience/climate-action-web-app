@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog'
 import { By } from '@angular/platform-browser'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { Mock } from 'vitest'
 import { getTranslocoTestingModule } from '../../../../testing/test-helpers'
 import {
@@ -17,7 +16,7 @@ describe('ComputationParametersDialogComponent', () => {
         mockDialogRef = { close: vi.fn() }
 
         await TestBed.configureTestingModule({
-            imports: [ComputationParametersDialogComponent, NoopAnimationsModule, getTranslocoTestingModule()],
+            imports: [ComputationParametersDialogComponent, getTranslocoTestingModule()],
             providers: [
                 { provide: MAT_DIALOG_DATA, useValue: data },
                 { provide: MatDialogRef, useValue: mockDialogRef }

@@ -3,7 +3,6 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { ReactiveFormsModule } from '@angular/forms'
 import { MatExpansionModule } from '@angular/material/expansion'
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { DrawInput, ExternalInput, Plugin } from '@app/dashboard/plugin/plugin.interface'
 import { TranslocoService } from '@jsverse/transloco'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
@@ -61,7 +60,6 @@ describe('PluginParameterComponent', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [
-                BrowserAnimationsModule,
                 FormlyMatDatepickerModule,
                 FormlyMaterialModule,
                 MatExpansionModule,

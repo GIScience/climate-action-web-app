@@ -3,7 +3,6 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, discardPeriodicTasks, fakeAsync, flush, TestBed, tick } from '@angular/core/testing'
 import { MatDialog } from '@angular/material/dialog'
 import { By } from '@angular/platform-browser'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { ActivatedRoute, convertToParamMap, Router, RouterModule } from '@angular/router'
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
@@ -166,7 +165,6 @@ describe('ComputationDetailComponent', () => {
         await TestBed.configureTestingModule({
             imports: [
                 ComputationDetailComponent,
-                NoopAnimationsModule,
                 RouterModule.forRoot([]),
                 TranslocoTestingModule.forRoot({ langs: { en: {}, de: {} }, translocoConfig: { defaultLang: 'en' } })
             ],

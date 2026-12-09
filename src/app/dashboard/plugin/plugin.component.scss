@@ -122,11 +122,33 @@
         }
 
         .plugin-links-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: rem(10);
-            justify-content: flex-start;
-            padding: rem(15) 0 rem(5);
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition:
+                grid-template-rows 300ms ease-in-out,
+                opacity 300ms ease-in-out;
+
+            .plugin-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: rem(10);
+                justify-content: flex-start;
+                margin: 0 rem(-4);
+                min-height: 0;
+                overflow: hidden;
+                padding: 0 rem(4);
+                transition: padding 300ms ease-in-out;
+            }
+
+            &.expanded {
+                grid-template-rows: 1fr;
+                opacity: 1;
+
+                .plugin-links {
+                    padding: rem(15) rem(4) rem(5);
+                }
+            }
         }
     }
 }

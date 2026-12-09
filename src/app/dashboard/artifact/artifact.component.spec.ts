@@ -3,7 +3,6 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
 import { getTranslocoTestingModule } from '../../../testing/test-helpers'
 import { ArtifactComponent } from './artifact.component'
@@ -16,7 +15,7 @@ describe('ArtifactComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [ArtifactComponent, BrowserAnimationsModule, MarkdownComponent, getTranslocoTestingModule()],
+            imports: [ArtifactComponent, MarkdownComponent, getTranslocoTestingModule()],
             providers: [
                 provideHttpClient(),
                 provideHttpClientTesting(),

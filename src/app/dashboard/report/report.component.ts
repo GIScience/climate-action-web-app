@@ -1,4 +1,3 @@
-import { animate, style, transition, trigger } from '@angular/animations'
 import {
     ChangeDetectionStrategy,
     Component,
@@ -39,15 +38,7 @@ import { ReportService } from './report.service'
     ],
     templateUrl: './report.component.html',
     styleUrls: ['./report.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    animations: [
-        trigger('reportAnimation', [
-            transition(':enter', [
-                style({ opacity: 0, transform: 'scale(0.98)' }),
-                animate('300ms ease-out', style({ opacity: 1, transform: 'scale(1)' }))
-            ])
-        ])
-    ]
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class ReportComponent implements OnInit {
     reportService = inject(ReportService)

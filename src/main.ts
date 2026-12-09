@@ -1,7 +1,6 @@
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { importProvidersFrom, inject, provideAppInitializer, provideZoneChangeDetection } from '@angular/core'
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser'
-import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations'
 import { RouteReuseStrategy, Routes, provideRouter } from '@angular/router'
 import { AppComponent } from '@app/app.component'
 import { CustomRouteReuseStrategy } from '@app/app.ext'
@@ -100,7 +99,7 @@ bootstrapApplication(AppComponent, {
         provideZoneChangeDetection(),
         provideAppInitializer(() => inject(StorageService).ready),
         provideRouter(routes),
-        importProvidersFrom(BrowserModule, BrowserAnimationsModule),
+        importProvidersFrom(BrowserModule),
         {
             provide: RouteReuseStrategy,
             useClass: CustomRouteReuseStrategy
@@ -122,7 +121,6 @@ bootstrapApplication(AppComponent, {
                 popper: popperVariation
             }
         }),
-        provideAnimations(),
         provideCharts(withDefaultRegisterables()),
         provideToastr({
             positionClass: 'toast-bottom-center',
