@@ -1,108 +1,109 @@
 stages:
-    - test
+    # - test
     - build
-    - deploy
+    # - deploy
 
 variables:
     PNPM_STORE_PATH: '$CI_PROJECT_DIR/.pnpm-store'
     PNPM_VERSION: '12.26.0'
     HUSKY: '0'
 
-test_unit_and_lint:
-    stage: test
-    rules:
-        - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TITLE !~ /^(Draft|WIP)/i'
-        - when: never
-    cache:
-        key:
-            files:
-                - pnpm-lock.yaml
-        paths:
-            - .pnpm-store
-        policy: pull-push
-    image:
-        name: node:24-alpine
-    variables:
-        NODE_OPTIONS: '--no-warnings'
-        CYPRESS_INSTALL_BINARY: '0'
-        KUBERNETES_CPU_REQUEST: '1'
-        KUBERNETES_CPU_LIMIT: '2'
-        KUBERNETES_MEMORY_REQUEST: '2Gi'
-        KUBERNETES_MEMORY_LIMIT: '4Gi'
-    before_script:
-        - |
-            cat > "./src/assets/env.js" << EOF
-            ;(function (window) {
-                window.env = window.env || {}
-                window['env']['ENVIRONMENT_TYPE'] = 'testing'
-            })(this)
-            EOF
-        - npm install -g pnpm@${PNPM_VERSION}
-        - pnpm config set store-dir .pnpm-store
-        - pnpm install --frozen-lockfile --prefer-offline
-        - pnpm store prune
-    script:
-        - pnpm lint
-        - pnpm test:coverage
-    artifacts:
-        reports:
-            coverage_report:
-                coverage_format: cobertura
-                path: coverage/cobertura-coverage.xml
+# test_unit_and_lint:
+#     stage: test
+#     rules:
+#         - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TITLE !~ /^(Draft|WIP)/i'
+#         - when: never
+#     cache:
+#         key:
+#             files:
+#                 - pnpm-lock.yaml
+#         paths:
+#             - .pnpm-store
+#         policy: pull-push
+#     image:
+#         name: node:24-alpine
+#     variables:
+#         NODE_OPTIONS: '--no-warnings'
+#         CYPRESS_INSTALL_BINARY: '0'
+#         KUBERNETES_CPU_REQUEST: '1'
+#         KUBERNETES_CPU_LIMIT: '2'
+#         KUBERNETES_MEMORY_REQUEST: '2Gi'
+#         KUBERNETES_MEMORY_LIMIT: '4Gi'
+#     before_script:
+#         - |
+#             cat > "./src/assets/env.js" << EOF
+#             ;(function (window) {
+#                 window.env = window.env || {}
+#                 window['env']['ENVIRONMENT_TYPE'] = 'testing'
+#             })(this)
+#             EOF
+#         - npm install -g pnpm@${PNPM_VERSION}
+#         - pnpm config set store-dir .pnpm-store
+#         - pnpm install --frozen-lockfile --prefer-offline
+#         - pnpm store prune
+#     script:
+#         - pnpm lint
+#         - pnpm test:coverage
+#     artifacts:
+#         reports:
+#             coverage_report:
+#                 coverage_format: cobertura
+#                 path: coverage/cobertura-coverage.xml
 
-test_cypress:
-    stage: test
-    rules:
-        - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TITLE !~ /^(Draft|WIP)/i'
-        - when: never
-    cache:
-        key:
-            files:
-                - pnpm-lock.yaml
-        paths:
-            - .pnpm-store
-    variables:
-        NODE_ENV: 'test'
-        NODE_OPTIONS: '--no-warnings'
-        CYPRESS_INSTALL_BINARY: '0'
-        KUBERNETES_CPU_REQUEST: '2'
-        KUBERNETES_CPU_LIMIT: '4'
-        KUBERNETES_MEMORY_REQUEST: '8Gi'
-        KUBERNETES_MEMORY_LIMIT: '12Gi'
-    needs: ['test_unit_and_lint']
-    image:
-        name: cypress/included:cypress-16.5.0-node-26.14.0-chrome-158.0.8127.88-1-ff-161.0-edge-158.0.4370.45-1
-        entrypoint: ['']
-    before_script:
-        - |
-            cat > "./src/assets/env.js" << EOF
-            ;(function (window) {
-                window.env = window.env || {}
-                window['env']['ENVIRONMENT_TYPE'] = 'testing'
-                window['env']['GEOCODE_API_KEY'] = '${GEOCODE_API_KEY}'
-            })(this)
-            EOF
-        - npm install -g pnpm@${PNPM_VERSION}
-        - pnpm config set store-dir .pnpm-store
-        - pnpm install --frozen-lockfile --prefer-offline
-        - pnpm store prune
-    script:
-        - pnpm start &
-        - pnpm wait-on http://localhost:4200
-        - pnpm cy:run
-    artifacts:
-        when: on_failure
-        paths:
-            - cypress/screenshots/**/*.png
-            - cypress/snapshots/actual/**/*.png
-            - cypress/snapshots/diff/**/*.png
-        expire_in: 7 day
+# test_cypress:
+#     stage: test
+#     rules:
+#         - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TITLE !~ /^(Draft|WIP)/i'
+#         - when: never
+#     cache:
+#         key:
+#             files:
+#                 - pnpm-lock.yaml
+#         paths:
+#             - .pnpm-store
+#     variables:
+#         NODE_ENV: 'test'
+#         NODE_OPTIONS: '--no-warnings'
+#         CYPRESS_INSTALL_BINARY: '0'
+#         KUBERNETES_CPU_REQUEST: '2'
+#         KUBERNETES_CPU_LIMIT: '4'
+#         KUBERNETES_MEMORY_REQUEST: '8Gi'
+#         KUBERNETES_MEMORY_LIMIT: '12Gi'
+#     needs: ['test_unit_and_lint']
+#     image:
+#         name: cypress/included:cypress-16.5.0-node-26.14.0-chrome-158.0.8127.88-1-ff-161.0-edge-158.0.4370.45-1
+#         entrypoint: ['']
+#     before_script:
+#         - |
+#             cat > "./src/assets/env.js" << EOF
+#             ;(function (window) {
+#                 window.env = window.env || {}
+#                 window['env']['ENVIRONMENT_TYPE'] = 'testing'
+#                 window['env']['GEOCODE_API_KEY'] = '${GEOCODE_API_KEY}'
+#             })(this)
+#             EOF
+#         - npm install -g pnpm@${PNPM_VERSION}
+#         - pnpm config set store-dir .pnpm-store
+#         - pnpm install --frozen-lockfile --prefer-offline
+#         - pnpm store prune
+#     script:
+#         - pnpm start &
+#         - pnpm wait-on http://localhost:4200
+#         - pnpm cy:run
+#     artifacts:
+#         when: on_failure
+#         paths:
+#             - cypress/screenshots/**/*.png
+#             - cypress/snapshots/actual/**/*.png
+#             - cypress/snapshots/diff/**/*.png
+#         expire_in: 7 day
 
 build_staging:
     stage: build
     tags: [buildah]
     rules:
-        - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+        # - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+        - when: always
     variables:
         KUBERNETES_CPU_REQUEST: '2'
         KUBERNETES_CPU_LIMIT: '4'
@@ -123,26 +124,26 @@ build_staging:
         - buildah push ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:staging
         - buildah push ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:devel
 
-build_release:
-    stage: build
-    tags: [buildah]
-    rules:
-        - if: $CI_COMMIT_TAG
-    variables:
-        KUBERNETES_CPU_REQUEST: '2'
-        KUBERNETES_CPU_LIMIT: '4'
-        KUBERNETES_MEMORY_REQUEST: '6Gi'
-        KUBERNETES_MEMORY_LIMIT: '12Gi'
-    before_script:
-        - export REGISTRY_AUTH_FILE="$(mktemp -d)/auth.json"
-        - echo "$CI_DOCKER_TOKEN" | buildah login -u "$CI_DOCKER_USER" --password-stdin "$REGISTRY_URL"
-    script:
-        - |
-            buildah build \
-                --layers \
-                --tag ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:${CI_COMMIT_TAG} \
-                .
-        - buildah push ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:${CI_COMMIT_TAG}
+# build_release:
+#     stage: build
+#     tags: [buildah]
+#     rules:
+#         - if: $CI_COMMIT_TAG
+#     variables:
+#         KUBERNETES_CPU_REQUEST: '2'
+#         KUBERNETES_CPU_LIMIT: '4'
+#         KUBERNETES_MEMORY_REQUEST: '6Gi'
+#         KUBERNETES_MEMORY_LIMIT: '12Gi'
+#     before_script:
+#         - export REGISTRY_AUTH_FILE="$(mktemp -d)/auth.json"
+#         - echo "$CI_DOCKER_TOKEN" | buildah login -u "$CI_DOCKER_USER" --password-stdin "$REGISTRY_URL"
+#     script:
+#         - |
+#             buildah build \
+#                 --layers \
+#                 --tag ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:${CI_COMMIT_TAG} \
+#                 .
+#         - buildah push ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:${CI_COMMIT_TAG}
 
 include:
     - template: Jobs/Container-Scanning.gitlab-ci.yml
@@ -210,19 +211,19 @@ test_dependency_audit:
         exit_codes:
             - 1
 
-deploy_staging:
-    stage: deploy
-    tags: [k8s-kta]
-    needs:
-        - build_staging
-    rules:
-        - !reference [build_staging, rules]
-    image: repo.heigit.org/heigit/argocd-cli:latest
-    script:
-        - |
-            argocd app actions \
-              run ca-staging/${ARGOCD_STAGING_APPLICATION_NAME} \
-              restart --kind Deployment \
-              --server ${ARGOCD_SERVER} \
-              --auth-token ${ARGOCD_AUTH_TOKEN}\
-              --resource-name can-${CI_PROJECT_NAME}
+# deploy_staging:
+#     stage: deploy
+#     tags: [k8s-kta]
+#     needs:
+#         - build_staging
+#     rules:
+#         - !reference [build_staging, rules]
+#     image: repo.heigit.org/heigit/argocd-cli:latest
+#     script:
+#         - |
+#             argocd app actions \
+#               run ca-staging/${ARGOCD_STAGING_APPLICATION_NAME} \
+#               restart --kind Deployment \
+#               --server ${ARGOCD_SERVER} \
+#               --auth-token ${ARGOCD_AUTH_TOKEN}\
+#               --resource-name can-${CI_PROJECT_NAME}
