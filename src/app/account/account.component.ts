@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject } from '@angular/core'
 import { RunSyncService, SyncState } from '@app/persistence/run-sync.service'
+import { TooltipDirective } from '@app/shared/tooltip/tooltip.directive'
 import { TranslocoModule } from '@jsverse/transloco'
 import {
     LucideCloudAlert,
@@ -15,7 +16,6 @@ import {
     LucideUser,
     LucideUserRound
 } from '@lucide/angular'
-import { TippyDirective } from '@ngneat/helipopper'
 import { Models } from 'appwrite'
 import { Subscription } from 'rxjs'
 import { environment } from '../../environments/environment'
@@ -44,7 +44,7 @@ const SYNC_BADGES: Partial<Record<SyncState, { icon: LucideIcon; labelKey: strin
         LucideUserRound,
         TranslocoModule,
         DropdownMenuDirective,
-        TippyDirective
+        TooltipDirective
     ],
     templateUrl: './account.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

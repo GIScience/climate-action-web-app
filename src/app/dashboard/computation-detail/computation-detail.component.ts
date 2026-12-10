@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { MatDialog } from '@angular/material/dialog'
 import { ActivatedRoute, Params, Router } from '@angular/router'
 import { ToastService } from '@app/shared/toast/toast.service'
+import { TooltipDirective } from '@app/shared/tooltip/tooltip.directive'
 import { StorageService } from '@app/storage.service'
 import { SupportedLanguage } from '@app/types/language.types'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
@@ -16,7 +17,6 @@ import {
     LucideRotateCw,
     LucideShare2
 } from '@lucide/angular'
-import { TippyDirective } from '@ngneat/helipopper'
 import { NgScrollbarModule } from 'ngx-scrollbar'
 import { Subject, catchError, map, of, switchMap, take } from 'rxjs'
 import { ArtifactViewerService } from '../artifact-viewer/artifact-viewer.service'
@@ -53,7 +53,7 @@ type DetailState = 'loading' | 'ready' | 'not-found' | 'error'
         LucideMessageSquareWarning,
         LucideRotateCw,
         LucideShare2,
-        TippyDirective,
+        TooltipDirective,
         TranslocoModule,
         NgScrollbarModule,
         ComputationComponent

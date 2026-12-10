@@ -17,6 +17,7 @@ import { MatDialog } from '@angular/material/dialog'
 import { MatIconModule } from '@angular/material/icon'
 import { MatTabsModule } from '@angular/material/tabs'
 import { ToastService } from '@app/shared/toast/toast.service'
+import { TooltipDirective } from '@app/shared/tooltip/tooltip.directive'
 import { formatSourceText } from '@app/utils/source.utils'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 import {
@@ -27,7 +28,6 @@ import {
     LucideReceiptText,
     LucideX
 } from '@lucide/angular'
-import { TippyDirective } from '@ngneat/helipopper'
 import { NgScrollbarModule } from 'ngx-scrollbar'
 import { Observable, Subscription, take } from 'rxjs'
 import { ArtifactViewerService } from '../artifact-viewer/artifact-viewer.service'
@@ -59,7 +59,7 @@ const DEFAULT_TAGS = {
         LucideX,
         MatIconModule,
         MatTabsModule,
-        TippyDirective,
+        TooltipDirective,
         TranslocoModule,
         MarkdownComponent,
         NgScrollbarModule

@@ -59,12 +59,12 @@
             <button
                 class="sync-badge sync-badge--error"
                 type="button"
-                [tp]="badge.labelKey | transloco"
+                [appTooltip]="badge.labelKey | transloco"
                 (click)="retrySync()">
                 <svg [lucideIcon]="badge.icon" size="13" strokeWidth="3"></svg>
             </button>
         } @else {
-            <span [class]="'sync-badge sync-badge--' + syncState()" [tp]="badge.labelKey | transloco">
+            <span [class]="'sync-badge sync-badge--' + syncState()" [appTooltip]="badge.labelKey | transloco">
                 <svg [lucideIcon]="badge.icon" size="13" strokeWidth="3"></svg>
             </span>
         }

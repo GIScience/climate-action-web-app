@@ -192,8 +192,8 @@
                             class="new-run-dot"
                             role="img"
                             [attr.aria-label]="'computationsIndex.status.done' | transloco"
-                            [tp]="'computationsIndex.status.done' | transloco"
-                            tpPlacement="right"></span>
+                            [appTooltip]="'computationsIndex.status.done' | transloco"
+                            tooltipPlacement="right"></span>
                     }
                     @let languageMismatchTooltip = getLanguageMismatchTooltip(computation);
                     @if (languageMismatchTooltip) {
@@ -202,8 +202,8 @@
                             size="18"
                             color="#9a6700"
                             class="language-mismatch"
-                            [tp]="languageMismatchTooltip"
-                            tpPlacement="right"></svg>
+                            [appTooltip]="languageMismatchTooltip"
+                            tooltipPlacement="right"></svg>
                     }
                 </div>
                 <p class="card-subtitle">
@@ -216,8 +216,8 @@
                 <div class="computation-actions" title="">
                     <button
                         (click)="copyShareLink(computation, $event)"
-                        [tp]="'computationDetail.copyLink' | transloco"
-                        tpPlacement="left"
+                        [appTooltip]="'computationDetail.copyLink' | transloco"
+                        tooltipPlacement="left"
                         [attr.aria-label]="'computationDetail.copyLink' | transloco"
                         class="share-trigger btn-onlyicon">
                         <svg lucideShare2 size="18"></svg>
@@ -225,13 +225,13 @@
                     <button
                         (click)="toggleBookmark(computation, $event)"
                         [class.bookmarked]="isBookmarked(computation.correlation_uuid)"
-                        [tp]="
+                        [appTooltip]="
                             (isBookmarked(computation.correlation_uuid)
                                 ? 'computationsIndex.actions.removeBookmark'
                                 : 'computationsIndex.actions.bookmark'
                             ) | transloco
                         "
-                        tpPlacement="left"
+                        tooltipPlacement="left"
                         [attr.aria-label]="
                             (isBookmarked(computation.correlation_uuid)
                                 ? 'computationsIndex.actions.removeBookmark'

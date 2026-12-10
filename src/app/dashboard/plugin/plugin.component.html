@@ -32,8 +32,8 @@
                                 lucideCloudOff
                                 size="25"
                                 color="#ff7800"
-                                [tp]="'plugin.offline' | transloco"
-                                tpPlacement="bottom"></svg>
+                                [appTooltip]="'plugin.offline' | transloco"
+                                tooltipPlacement="bottom"></svg>
                         }
                     </div>
                     <div class="plugin-meta">
@@ -101,12 +101,12 @@
                     <ng-template #newComputeButton>
                         <div
                             class="new-compute__wrapper"
-                            [tp]="
+                            [appTooltip]="
                                 plugin.online
                                     ? ('plugin.loginToCompute' | transloco)
                                     : ('plugin.offlineNewCompute' | transloco)
                             "
-                            [tpIsEnabled]="!plugin.online || !user">
+                            [tooltipEnabled]="!plugin.online || !user">
                             <button
                                 class="new-compute btn-primary btn-small btn-withtext--after"
                                 (click)="enterComputeState()"
@@ -211,7 +211,7 @@
                         <a
                             rel="author"
                             href="{{ author.website }}"
-                            tp="Affiliated to {{ author.affiliation }}"
+                            appTooltip="Affiliated to {{ author.affiliation }}"
                             target="_blank"
                             >{{ author.name }}</a
                         >

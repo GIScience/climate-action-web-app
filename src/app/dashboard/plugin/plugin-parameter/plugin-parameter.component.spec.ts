@@ -6,7 +6,6 @@ import { MatExpansionModule } from '@angular/material/expansion'
 import { DrawInput, ExternalInput, Plugin } from '@app/dashboard/plugin/plugin.interface'
 import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService } from '@jsverse/transloco'
-import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
 import { FormlyMaterialModule } from '@ngx-formly/material'
 import { FormlyMatDatepickerModule } from '@ngx-formly/material/datepicker'
 import bbox from '@turf/bbox'
@@ -86,15 +85,7 @@ describe('PluginParameterComponent', () => {
             providers: [
                 provideHttpClient(),
                 provideHttpClientTesting(),
-                { provide: ToastService, useClass: MockToastService },
-                provideTippyLoader(() => import('tippy.js')),
-                provideTippyConfig({
-                    defaultVariation: 'tooltip',
-                    variations: {
-                        tooltip: tooltipVariation,
-                        popper: popperVariation
-                    }
-                })
+                { provide: ToastService, useClass: MockToastService }
             ]
         })
         fixture = TestBed.createComponent(PluginParameterComponent)

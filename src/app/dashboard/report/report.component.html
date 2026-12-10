@@ -8,8 +8,8 @@
                     class="export-btn btn-withtext--after"
                     [class.is-loading]="isMapsLoading"
                     [disabled]="artifacts.length === 0"
-                    [tp]="isMapsLoading ? ('report.mapsRendering' | transloco) : ''"
-                    tpPlacement="bottom">
+                    [appTooltip]="isMapsLoading ? ('report.mapsRendering' | transloco) : ''"
+                    tooltipPlacement="bottom">
                     @if (isMapsLoading) {
                         <span class="export-spinner"></span>
                     } @else {
@@ -21,16 +21,16 @@
                     <button
                         class="remove-all-btn btn-onlyicon"
                         (click)="removeAllReportItems()"
-                        [tp]="'report.removeAll' | transloco"
-                        tpPlacement="bottom"
+                        [appTooltip]="'report.removeAll' | transloco"
+                        tooltipPlacement="bottom"
                         [disabled]="artifacts.length === 0">
                         <svg lucideListX size="20"></svg>
                     </button>
                     <button
                         class="close-btn btn-onlyicon"
                         (click)="closeReport()"
-                        [tp]="'report.exitBuilder' | transloco"
-                        tpPlacement="bottom">
+                        [appTooltip]="'report.exitBuilder' | transloco"
+                        tooltipPlacement="bottom">
                         <svg lucideX size="20"></svg>
                     </button>
                 </div>

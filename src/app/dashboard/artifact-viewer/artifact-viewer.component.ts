@@ -1,9 +1,9 @@
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop'
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
+import { TooltipDirective } from '@app/shared/tooltip/tooltip.directive'
 import { TranslocoModule } from '@jsverse/transloco'
 import { LucideGripHorizontal, LucideX } from '@lucide/angular'
-import { TippyDirective } from '@ngneat/helipopper'
 import { ArtifactComponent } from '../artifact/artifact.component'
 import { ArtifactService } from '../artifact/artifact.service'
 import { ArtifactViewerService } from './artifact-viewer.service'
@@ -15,7 +15,7 @@ import { ArtifactViewerService } from './artifact-viewer.service'
         CdkDragHandle,
         LucideGripHorizontal,
         LucideX,
-        TippyDirective,
+        TooltipDirective,
         ArtifactComponent,
         TranslocoModule
     ],

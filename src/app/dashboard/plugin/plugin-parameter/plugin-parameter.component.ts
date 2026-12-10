@@ -45,6 +45,7 @@ import {
 } from '@app/dashboard/plugin/plugin.interface'
 import { PluginService } from '@app/dashboard/plugin/plugin.service'
 import { ToastService } from '@app/shared/toast/toast.service'
+import { TooltipDirective } from '@app/shared/tooltip/tooltip.directive'
 import { StorageService } from '@app/storage.service'
 import { OptionalAttributesTypeComponent } from '@app/types/dialog/optional-attributes'
 import { SupportedLanguage } from '@app/types/language.types'
@@ -63,7 +64,6 @@ import {
     LucideTrash,
     LucideTriangleAlert
 } from '@lucide/angular'
-import { TippyDirective } from '@ngneat/helipopper'
 import { FormlyFieldConfig, FormlyForm, FormlyFormOptions, provideFormlyCore } from '@ngx-formly/core'
 import { FormlyJsonschema } from '@ngx-formly/core/json-schema'
 import { withFormlyMaterial } from '@ngx-formly/material'
@@ -109,7 +109,7 @@ interface BannerState {
         LucideTriangleAlert,
         CommonModule,
         NgScrollbarModule,
-        TippyDirective,
+        TooltipDirective,
         TranslocoModule,
         MatFormFieldModule,
         MatInputModule

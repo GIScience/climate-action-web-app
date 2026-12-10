@@ -5,7 +5,6 @@ import { By } from '@angular/platform-browser'
 import { ActivatedRoute, Router, RouterModule } from '@angular/router'
 import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService } from '@jsverse/transloco'
-import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
 import { BehaviorSubject, of } from 'rxjs'
 import { getTranslocoTestingModule, MockToastService } from '../../../testing/test-helpers'
 import { StorageService } from '../../storage.service'
@@ -139,15 +138,7 @@ describe('ComputationsIndexComponent', () => {
                         },
                         queryParams: of({})
                     }
-                },
-                provideTippyLoader(() => import('tippy.js')),
-                provideTippyConfig({
-                    defaultVariation: 'tooltip',
-                    variations: {
-                        tooltip: tooltipVariation,
-                        popper: popperVariation
-                    }
-                })
+                }
             ]
         }).compileComponents()
 

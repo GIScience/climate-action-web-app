@@ -11,10 +11,8 @@ import { shareIdRedirectGuard } from '@app/dashboard/share/share-redirect.guard'
 import { PageNotFoundComponent } from '@app/page-not-found/page-not-found.component'
 import { StorageService } from '@app/storage.service'
 import { SUPPORTED_LANGUAGES, SupportedLanguage, isValidLanguage } from '@app/types/language.types'
-import { tooltipVariation } from '@app/utils/tooltip-variations.utils'
 import { provideTransloco } from '@jsverse/transloco'
 import { provideTranslocoMessageformat } from '@jsverse/transloco-messageformat'
-import { popperVariation, provideTippyConfig, provideTippyLoader } from '@ngneat/helipopper/config'
 import { provideCharts, withDefaultRegisterables } from 'ng2-charts'
 import { environment } from './environments/environment'
 import { TranslocoHttpLoader } from './transloco-loader'
@@ -111,15 +109,6 @@ bootstrapApplication(AppComponent, {
             useClass: AuthInterceptor,
             multi: true
         },
-        provideTippyLoader(() => import('tippy.js')),
-        provideTippyConfig({
-            appendTo: (reference: Element) => reference.closest('[popover]') ?? document.body,
-            defaultVariation: 'tooltip',
-            variations: {
-                tooltip: tooltipVariation,
-                popper: popperVariation
-            }
-        }),
         provideCharts(withDefaultRegisterables()),
         provideHttpClient(withInterceptorsFromDi()),
         provideTransloco({

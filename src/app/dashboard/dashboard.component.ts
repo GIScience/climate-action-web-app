@@ -11,9 +11,9 @@ import {
     inject
 } from '@angular/core'
 import { ActivatedRoute, RouterModule } from '@angular/router'
+import { TooltipDirective } from '@app/shared/tooltip/tooltip.directive'
 import { TranslocoModule } from '@jsverse/transloco'
 import { LucidePanelLeftClose, LucidePanelLeftOpen } from '@lucide/angular'
-import { TippyDirective } from '@ngneat/helipopper'
 import { Subscription } from 'rxjs'
 import { ArtifactViewerComponent } from './artifact-viewer/artifact-viewer.component'
 import { ArtifactViewerService } from './artifact-viewer/artifact-viewer.service'
@@ -38,7 +38,7 @@ import { SearchComponent } from './search/search.component'
         RouterModule,
         ReportComponent,
         TranslocoModule,
-        TippyDirective,
+        TooltipDirective,
         LucidePanelLeftClose,
         LucidePanelLeftOpen
     ]

@@ -9,9 +9,9 @@
         aria-haspopup="dialog"
         [attr.aria-expanded]="open"
         [attr.aria-label]="label ? null : ('pluginCatalog.switchTool' | transloco)"
-        [tp]="'pluginCatalog.switchTool' | transloco"
-        [tpIsEnabled]="!open"
-        tpPlacement="right">
+        [appTooltip]="'pluginCatalog.switchTool' | transloco"
+        [tooltipEnabled]="!open"
+        tooltipPlacement="right">
         <span #deckStack class="deck__stack">
             @for (slot of [0, 1]; track slot) {
                 <span class="deck__card deck__card--back-{{ slot + 1 }}">
@@ -99,11 +99,9 @@
                                 [style.--i]="i"
                                 [style.--col]="i % gridColumns"
                                 [style.--row]="(i - (i % gridColumns)) / gridColumns"
-                                [tp]="card.teaser"
-                                [tpIsEnabled]="!!card.teaser"
-                                [tpDelay]="teaserDelay"
-                                tpPlacement="bottom"
-                                [tpPopperOptions]="teaserPopperOptions"
+                                [appTooltip]="card.teaser"
+                                [tooltipShowDelay]="teaserDelay"
+                                tooltipPlacement="bottom"
                                 (click)="showPlugin(card)"
                                 (mouseenter)="hoveredCard = card"
                                 (focus)="hoveredCard = card">

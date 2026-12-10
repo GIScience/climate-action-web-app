@@ -14,6 +14,7 @@ import { MatTabsModule } from '@angular/material/tabs'
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router'
 import { AppwriteService } from '@app/auth/appwrite.service'
 import { ToastService } from '@app/shared/toast/toast.service'
+import { TooltipDirective } from '@app/shared/tooltip/tooltip.directive'
 import { formatSourceText, processSourceUrls, sortSourcesByAuthor } from '@app/utils/source.utils'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 import {
@@ -26,7 +27,6 @@ import {
     LucideExternalLink,
     LucideX
 } from '@lucide/angular'
-import { TippyDirective } from '@ngneat/helipopper'
 import { Models } from 'appwrite'
 import { MARKED_EXTENSIONS, MarkdownModule, MarkedRenderer, provideMarkdown } from 'ngx-markdown'
 import { NgScrollbarModule } from 'ngx-scrollbar'
@@ -71,7 +71,7 @@ import { PluginService } from './plugin.service'
         ComputationsIndexComponent,
         PluginCatalogComponent,
         PluginParameterComponent,
-        TippyDirective,
+        TooltipDirective,
         NgScrollbarModule,
         LucideChevronsDown,
         LucideChevronsUp,

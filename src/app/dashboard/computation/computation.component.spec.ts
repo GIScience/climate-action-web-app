@@ -4,7 +4,6 @@ import { ComponentFixture, discardPeriodicTasks, fakeAsync, flush, TestBed, tick
 import { By } from '@angular/platform-browser'
 import { ActivatedRoute } from '@angular/router'
 import { ToastService } from '@app/shared/toast/toast.service'
-import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
 import { BehaviorSubject, of } from 'rxjs'
 import { MockInstance } from 'vitest'
 import { getTranslocoTestingModule, MockToastService } from '../../../testing/test-helpers'
@@ -153,15 +152,7 @@ describe('ComputationComponent', () => {
                         queryParams: of({})
                     }
                 },
-                { provide: ToastService, useClass: MockToastService },
-                provideTippyLoader(() => import('tippy.js')),
-                provideTippyConfig({
-                    defaultVariation: 'tooltip',
-                    variations: {
-                        tooltip: tooltipVariation,
-                        popper: popperVariation
-                    }
-                })
+                { provide: ToastService, useClass: MockToastService }
             ]
         }).compileComponents()
     })

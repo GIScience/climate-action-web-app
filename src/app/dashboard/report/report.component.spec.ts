@@ -4,7 +4,6 @@ import { ElementRef, QueryList } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { SafeUrl } from '@angular/platform-browser'
 import { ToastService } from '@app/shared/toast/toast.service'
-import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
 import { BehaviorSubject, Observable } from 'rxjs'
 import { Mocked, MockedFunction } from 'vitest'
 import { getTranslocoTestingModule, MockToastService } from '../../../testing/test-helpers'
@@ -164,15 +163,7 @@ describe('ReportComponent', () => {
                 { provide: ReportService, useValue: reportService },
                 { provide: ExportPDFService, useValue: exportPDFService },
                 { provide: PluginService, useValue: pluginService },
-                { provide: MAP_SERVICE_FACTORY, useValue: createMockMapService },
-                provideTippyLoader(() => import('tippy.js')),
-                provideTippyConfig({
-                    defaultVariation: 'tooltip',
-                    variations: {
-                        tooltip: tooltipVariation,
-                        popper: popperVariation
-                    }
-                })
+                { provide: MAP_SERVICE_FACTORY, useValue: createMockMapService }
             ]
         }).compileComponents()
 

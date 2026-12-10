@@ -15,6 +15,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { NavigationEnd, Router } from '@angular/router'
 import { ToastService } from '@app/shared/toast/toast.service'
+import { TooltipDirective } from '@app/shared/tooltip/tooltip.directive'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 import {
     LucideBike,
@@ -28,8 +29,6 @@ import {
     LucideUmbrella,
     LucideX
 } from '@lucide/angular'
-import { TippyDirective } from '@ngneat/helipopper'
-import type { TippyProps } from '@ngneat/helipopper/config'
 import type { Driver } from 'driver.js'
 import { NgScrollbarModule } from 'ngx-scrollbar'
 import { filter, skip } from 'rxjs'
@@ -90,7 +89,7 @@ const isKnownConcern = (concern: string): concern is Concern => Object.hasOwn(CO
         LucideChevronDown,
         LucideCloudOff,
         LucideX,
-        TippyDirective,
+        TooltipDirective,
         NgScrollbarModule,
         TranslocoModule
     ]
@@ -127,10 +126,7 @@ export class PluginCatalogComponent implements OnInit {
         usePopover: false
     }
     readonly concernStyles = CONCERN_STYLES
-    readonly teaserDelay: [number, number] = [200, 0]
-    readonly teaserPopperOptions: TippyProps['popperOptions'] = {
-        modifiers: [{ name: 'flip', options: { altBoundary: true } }]
-    }
+    readonly teaserDelay = 200
 
     cards: Array<PluginCard> = []
     activeCard?: PluginCard

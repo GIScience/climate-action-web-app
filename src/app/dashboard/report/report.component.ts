@@ -11,9 +11,9 @@ import {
 } from '@angular/core'
 import { MatIconModule } from '@angular/material/icon'
 import { ToastService } from '@app/shared/toast/toast.service'
+import { TooltipDirective } from '@app/shared/tooltip/tooltip.directive'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 import { LucideFileDown, LucideListX, LucideMinus, LucideX } from '@lucide/angular'
-import { TippyDirective } from '@ngneat/helipopper'
 import { NgScrollbarModule } from 'ngx-scrollbar'
 import { ArtifactComponent } from '../artifact/artifact.component'
 import { ArtifactEntity, LegendObject } from '../artifact/artifact.interface'
@@ -33,7 +33,7 @@ import { ReportService } from './report.service'
         LucideMinus,
         LucideX,
         NgScrollbarModule,
-        TippyDirective,
+        TooltipDirective,
         TranslocoModule
     ],
     templateUrl: './report.component.html',

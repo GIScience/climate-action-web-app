@@ -16,6 +16,7 @@ import { MatDialog } from '@angular/material/dialog'
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router'
 import { AppwriteService } from '@app/auth/appwrite.service'
 import { ToastService } from '@app/shared/toast/toast.service'
+import { TooltipDirective } from '@app/shared/tooltip/tooltip.directive'
 import { StorageService } from '@app/storage.service'
 import { SupportedLanguage } from '@app/types/language.types'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
@@ -28,7 +29,6 @@ import {
     LucideMessageSquareWarning,
     LucideShare2
 } from '@lucide/angular'
-import { TippyDirective } from '@ngneat/helipopper'
 import { Models } from 'appwrite'
 import { compareDesc } from 'date-fns'
 import { NgScrollbar, NgScrollbarModule } from 'ngx-scrollbar'
@@ -54,7 +54,7 @@ import { mapDatabaseComputation } from './computation.mapper'
 @Component({
     selector: 'app-computations-index',
     imports: [
-        TippyDirective,
+        TooltipDirective,
         NgClass,
         CommonModule,
         NgScrollbarModule,

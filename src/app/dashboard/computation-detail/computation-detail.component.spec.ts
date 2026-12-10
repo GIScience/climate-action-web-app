@@ -6,7 +6,6 @@ import { By } from '@angular/platform-browser'
 import { ActivatedRoute, convertToParamMap, Router, RouterModule } from '@angular/router'
 import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco'
-import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
 import { BehaviorSubject, of, Subject, throwError } from 'rxjs'
 import { Mock, MockInstance } from 'vitest'
 import { MockToastService } from '../../../testing/test-helpers'
@@ -180,15 +179,7 @@ describe('ComputationDetailComponent', () => {
                 { provide: ArtifactService, useValue: mockArtifactService },
                 { provide: ShareService, useValue: mockShareService },
                 { provide: ToastService, useClass: MockToastService },
-                { provide: MatDialog, useValue: mockMatDialog },
-                provideTippyLoader(() => import('tippy.js')),
-                provideTippyConfig({
-                    defaultVariation: 'tooltip',
-                    variations: {
-                        tooltip: tooltipVariation,
-                        popper: popperVariation
-                    }
-                })
+                { provide: MatDialog, useValue: mockMatDialog }
             ]
         }).compileComponents()
 

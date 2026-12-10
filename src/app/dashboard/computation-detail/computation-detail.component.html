@@ -26,9 +26,9 @@
                             size="20"
                             color="#ff7800"
                             class="artifact-errors"
-                            [tp]="artifactErrorsTooltip"
-                            [tpData]="computation.artifact_errors"
-                            tpPlacement="right"></svg>
+                            [appTooltip]="artifactErrorsTooltip"
+                            [tooltipData]="computation.artifact_errors"
+                            tooltipPlacement="right"></svg>
                     }
                     @let languageMismatchTooltip = getLanguageMismatchTooltip(computation);
                     @if (languageMismatchTooltip) {
@@ -37,8 +37,8 @@
                             size="18"
                             color="#9a6700"
                             class="language-mismatch"
-                            [tp]="languageMismatchTooltip"
-                            tpPlacement="right"></svg>
+                            [appTooltip]="languageMismatchTooltip"
+                            tooltipPlacement="right"></svg>
                     }
                 </div>
                 <p class="card-subtitle">
@@ -51,16 +51,16 @@
                 <div class="computation-actions">
                     <button
                         (click)="viewParameters($event)"
-                        [tp]="'computationsIndex.actions.viewParameters' | transloco"
-                        tpPlacement="left"
+                        [appTooltip]="'computationsIndex.actions.viewParameters' | transloco"
+                        tooltipPlacement="left"
                         [attr.aria-label]="'computationsIndex.actions.viewParameters' | transloco"
                         class="params-trigger btn-onlyicon">
                         <svg lucideListTodo size="18"></svg>
                     </button>
                     <button
                         (click)="copyShareLink($event)"
-                        [tp]="'computationDetail.copyLink' | transloco"
-                        tpPlacement="left"
+                        [appTooltip]="'computationDetail.copyLink' | transloco"
+                        tooltipPlacement="left"
                         [attr.aria-label]="'computationDetail.copyLink' | transloco"
                         class="share-trigger btn-onlyicon">
                         <svg lucideShare2 size="18"></svg>
@@ -68,13 +68,13 @@
                     <button
                         (click)="toggleBookmark($event)"
                         [class.bookmarked]="isBookmarked()"
-                        [tp]="
+                        [appTooltip]="
                             (isBookmarked()
                                 ? 'computationsIndex.actions.removeBookmark'
                                 : 'computationsIndex.actions.bookmark'
                             ) | transloco
                         "
-                        tpPlacement="left"
+                        tooltipPlacement="left"
                         [attr.aria-label]="
                             (isBookmarked()
                                 ? 'computationsIndex.actions.removeBookmark'
@@ -118,7 +118,7 @@
     }
 </div>
 
-<ng-template #artifactErrorsTooltip let-artifactErrors="data" let-hide>
+<ng-template #artifactErrorsTooltip let-artifactErrors="data">
     <div class="artifact-errors-tooltip">
         <h3 class="tooltip-title">{{ 'computationsIndex.artifactErrors' | transloco }}</h3>
         @if (artifactErrors) {

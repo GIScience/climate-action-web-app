@@ -3,7 +3,6 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RouterModule } from '@angular/router'
 import { ToastService } from '@app/shared/toast/toast.service'
-import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
 import { getTranslocoTestingModule, MockToastService } from '../../testing/test-helpers'
 import { ArtifactComponent } from './artifact/artifact.component'
 import { ComputationComponent } from './computation/computation.component'
@@ -34,15 +33,7 @@ describe('DashboardComponent', () => {
                 provideHttpClient(),
                 provideHttpClientTesting(),
                 { provide: MapService, useValue: mockMapService },
-                { provide: ToastService, useClass: MockToastService },
-                provideTippyLoader(() => import('tippy.js')),
-                provideTippyConfig({
-                    defaultVariation: 'tooltip',
-                    variations: {
-                        tooltip: tooltipVariation,
-                        popper: popperVariation
-                    }
-                })
+                { provide: ToastService, useClass: MockToastService }
             ]
         })
         fixture = TestBed.createComponent(DashboardComponent)

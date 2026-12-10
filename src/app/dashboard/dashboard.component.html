@@ -17,8 +17,10 @@
                 [attr.aria-label]="
                     (leftColumnCollapsed ? 'dashboard.expandLeftColumn' : 'dashboard.collapseLeftColumn') | transloco
                 "
-                [tp]="(leftColumnCollapsed ? 'dashboard.expandLeftColumn' : 'dashboard.collapseLeftColumn') | transloco"
-                tpPlacement="right">
+                [appTooltip]="
+                    (leftColumnCollapsed ? 'dashboard.expandLeftColumn' : 'dashboard.collapseLeftColumn') | transloco
+                "
+                tooltipPlacement="right">
                 @if (leftColumnCollapsed) {
                     <svg lucidePanelLeftOpen size="18"></svg>
                 } @else {
