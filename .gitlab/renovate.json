@@ -48,6 +48,11 @@
             "matchDepNames": ["vitest", "@vitest/*"],
             "matchUpdateTypes": ["major"],
             "groupName": "vitest"
+        },
+        {
+            "matchDepNames": ["eslint", "@eslint/js"],
+            "matchUpdateTypes": ["major"],
+            "groupName": "eslint"
         }
     ]
 }
