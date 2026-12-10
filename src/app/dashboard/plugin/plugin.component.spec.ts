@@ -4,7 +4,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RouterModule } from '@angular/router'
 import { processSourceUrls } from '@app/utils/source.utils'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
-import { ToastrModule } from 'ngx-toastr'
 import { getTranslocoTestingModule } from '../../../testing/test-helpers'
 import { PluginComponent } from './plugin.component'
 import { Plugin } from './plugin.interface'
@@ -56,7 +55,7 @@ describe('PluginComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [PluginComponent, RouterModule.forRoot([]), getTranslocoTestingModule(), ToastrModule.forRoot()],
+            imports: [PluginComponent, RouterModule.forRoot([]), getTranslocoTestingModule()],
             providers: [
                 provideHttpClient(),
                 provideHttpClientTesting(),

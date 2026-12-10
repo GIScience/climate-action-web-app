@@ -1,7 +1,7 @@
-import { Injectable, Injector, inject } from '@angular/core'
+import { Injectable, inject } from '@angular/core'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { SupportedLanguage, isValidLanguage } from '@app/types/language.types'
 import { TranslocoService } from '@jsverse/transloco'
-import { ToastrService } from 'ngx-toastr'
 import { BehaviorSubject, Observable, take } from 'rxjs'
 import { AppwriteService } from './auth/appwrite.service'
 import { isRealUser } from './auth/user.utils'
@@ -40,7 +40,7 @@ export class StorageService {
     private runsDb = inject(RunsDbService)
     private runSync = inject(RunSyncService)
     private translocoService = inject(TranslocoService)
-    private injector = inject(Injector)
+    private toast = inject(ToastService)
 
     private readonly STORAGE_KEYS = {
         MAP_PREFERENCES: 'map_prefs',
@@ -106,17 +106,15 @@ export class StorageService {
             this.runSync.scheduleDrain()
         } catch (error) {
             console.error('IndexedDB unavailable, runs will not be persisted on this device:', error)
-            // Deferred because ToastrService needs ApplicationRef
-            setTimeout(() => this.notifyPersistenceUnavailable())
+            this.notifyPersistenceUnavailable()
         }
     }
 
     private notifyPersistenceUnavailable(): void {
-        const toastr = this.injector.get(ToastrService)
         this.translocoService
             .selectTranslate('app.storageUnavailable')
             .pipe(take(1))
-            .subscribe(message => toastr.error(message))
+            .subscribe(message => this.toast.error(message))
     }
 
     private realOnlineUser(): boolean {

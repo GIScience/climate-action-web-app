@@ -4,6 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { ReactiveFormsModule } from '@angular/forms'
 import { MatExpansionModule } from '@angular/material/expansion'
 import { DrawInput, ExternalInput, Plugin } from '@app/dashboard/plugin/plugin.interface'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService } from '@jsverse/transloco'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
 import { FormlyMaterialModule } from '@ngx-formly/material'
@@ -12,9 +13,8 @@ import bbox from '@turf/bbox'
 import type { GeoJSON, Feature as GeoJSONFeature, GeoJsonTypes, LineString, Polygon } from 'geojson'
 import { JSONSchema7 } from 'json-schema'
 import { Map as MaplibreMap } from 'maplibre-gl'
-import { ToastrService } from 'ngx-toastr'
 import { Mock } from 'vitest'
-import { getTranslocoTestingModule, MockToastrService } from '../../../../testing/test-helpers'
+import { getTranslocoTestingModule, MockToastService } from '../../../../testing/test-helpers'
 import { AoiConstraintService } from './aoi-constraint.service'
 import { PluginParameterComponent } from './plugin-parameter.component'
 
@@ -86,7 +86,7 @@ describe('PluginParameterComponent', () => {
             providers: [
                 provideHttpClient(),
                 provideHttpClientTesting(),
-                { provide: ToastrService, useClass: MockToastrService },
+                { provide: ToastService, useClass: MockToastService },
                 provideTippyLoader(() => import('tippy.js')),
                 provideTippyConfig({
                     defaultVariation: 'tooltip',
@@ -1281,11 +1281,11 @@ describe('PluginParameterComponent', () => {
         const lineFeature: GeoJSONFeature = { type: 'Feature', geometry: lineGeometry, properties: {} }
 
         let internal: TestableComponent
-        let toastr: MockToastrService
+        let toast: MockToastService
 
         beforeEach(() => {
             internal = component as unknown as TestableComponent
-            toastr = TestBed.inject(ToastrService) as unknown as MockToastrService
+            toast = TestBed.inject(ToastService) as unknown as MockToastService
         })
 
         describe('parseAoiFileContent', () => {
@@ -1378,9 +1378,9 @@ describe('PluginParameterComponent', () => {
                 const file = new File(['this is not geojson'], 'broken.geojson')
 
                 component.readFileData(asFileList(file))
-                await flushUntil(() => (toastr.error as Mock).mock.calls.length > 0)
+                await flushUntil(() => (toast.error as Mock).mock.calls.length > 0)
 
-                expect(toastr.error).toHaveBeenCalled()
+                expect(toast.error).toHaveBeenCalled()
                 expect(renderSpy).not.toHaveBeenCalled()
             })
 

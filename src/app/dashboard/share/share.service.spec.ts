@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing'
 import { RouterModule } from '@angular/router'
-import { ToastrService } from 'ngx-toastr'
-import { getTranslocoTestingModule, MockToastrService } from '../../../testing/test-helpers'
+import { ToastService } from '@app/shared/toast/toast.service'
+import { getTranslocoTestingModule, MockToastService } from '../../../testing/test-helpers'
 import { ShareService } from './share.service'
 
 const UUID = '8a897536-c4b4-4e5a-9d70-50430183ac66'
@@ -12,7 +12,7 @@ describe('ShareService', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [RouterModule.forRoot([]), getTranslocoTestingModule()],
-            providers: [{ provide: ToastrService, useClass: MockToastrService }]
+            providers: [{ provide: ToastService, useClass: MockToastService }]
         })
         service = TestBed.inject(ShareService)
     })
@@ -46,7 +46,7 @@ describe('ShareService', () => {
         expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
             `${window.location.origin}/dashboard/plugin/test_plugin/computation/${UUID}?artifact=blueprint_image.png&tag=analysis`
         )
-        expect(TestBed.inject(ToastrService).info).toHaveBeenCalled()
+        expect(TestBed.inject(ToastService).info).toHaveBeenCalled()
     })
 
     it('should append both artifact and tag query params when given', () => {

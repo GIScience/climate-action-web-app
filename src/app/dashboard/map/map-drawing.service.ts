@@ -1,12 +1,12 @@
 import { Injectable, inject } from '@angular/core'
 import { AOI_ORIGINAL_TYPES, DrawInput } from '@app/dashboard/plugin/plugin.interface'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService } from '@jsverse/transloco'
 import area from '@turf/area'
 import distance from '@turf/distance'
 import { MaplibreTerradrawControl } from '@watergis/maplibre-gl-terradraw'
 import { Feature as GeoJSONFeature } from 'geojson'
 import { IControl, LngLatLike, Map, Popup } from 'maplibre-gl'
-import { ToastrService } from 'ngx-toastr'
 import { BehaviorSubject, Observable } from 'rxjs'
 
 export interface DrawingFeature {
@@ -20,7 +20,7 @@ export type DrawMode = 'polygon' | 'circle' | 'rectangle' | null
 })
 export class MapDrawingService {
     private translocoService = inject(TranslocoService)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
 
     private readonly SQM_TO_SQKM_FACTOR = 1e-6
     private formatRadius = (radius: number) =>
@@ -202,7 +202,7 @@ export class MapDrawingService {
             this.clearMapReadinessListener()
             if (this.map) this.map.getCanvas().style.cursor = ''
             this.isDrawingMode.next(false)
-            this.toastr.error(this.translocoService.translate('map.drawing.startupFailed'))
+            this.toast.error(this.translocoService.translate('map.drawing.startupFailed'))
         }, this.ACTIVATION_TIMEOUT_MS)
 
         if (!this.terraDrawControl) {

@@ -3,11 +3,11 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, discardPeriodicTasks, fakeAsync, flush, TestBed, tick } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { ActivatedRoute } from '@angular/router'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
-import { ToastrService } from 'ngx-toastr'
 import { BehaviorSubject, of } from 'rxjs'
 import { MockInstance } from 'vitest'
-import { getTranslocoTestingModule, MockToastrService } from '../../../testing/test-helpers'
+import { getTranslocoTestingModule, MockToastService } from '../../../testing/test-helpers'
 import { StorageService } from '../../storage.service'
 import { ArtifactEntity } from '../artifact/artifact.interface'
 import { ArtifactService } from '../artifact/artifact.service'
@@ -153,7 +153,7 @@ describe('ComputationComponent', () => {
                         queryParams: of({})
                     }
                 },
-                { provide: ToastrService, useClass: MockToastrService },
+                { provide: ToastService, useClass: MockToastService },
                 provideTippyLoader(() => import('tippy.js')),
                 provideTippyConfig({
                     defaultVariation: 'tooltip',

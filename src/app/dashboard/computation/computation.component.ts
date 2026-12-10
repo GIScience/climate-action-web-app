@@ -16,6 +16,7 @@ import {
 import { MatDialog } from '@angular/material/dialog'
 import { MatIconModule } from '@angular/material/icon'
 import { MatTabsModule } from '@angular/material/tabs'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { formatSourceText } from '@app/utils/source.utils'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 import {
@@ -28,7 +29,6 @@ import {
 } from '@lucide/angular'
 import { TippyDirective } from '@ngneat/helipopper'
 import { NgScrollbarModule } from 'ngx-scrollbar'
-import { ToastrService } from 'ngx-toastr'
 import { Observable, Subscription, take } from 'rxjs'
 import { ArtifactViewerService } from '../artifact-viewer/artifact-viewer.service'
 import { ArtifactData, ArtifactEntity, ChartData, PlotlyChartData } from '../artifact/artifact.interface'
@@ -76,7 +76,7 @@ export class ComputationComponent implements OnInit, OnChanges, OnDestroy {
     private reportService = inject(ReportService)
     private artifactViewerService = inject(ArtifactViewerService)
     private storeService = inject(StoreService)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
     private translocoService = inject(TranslocoService)
     private dialog = inject(MatDialog)
 
@@ -138,7 +138,7 @@ export class ComputationComponent implements OnInit, OnChanges, OnDestroy {
 
     viewArtifact(artifact: ArtifactEntity): void {
         if (this.isReportVisible) {
-            this.toastr.warning(this.translocoService.translate('computation.pleaseExitReportBuilder'), '', {
+            this.toast.warning(this.translocoService.translate('computation.pleaseExitReportBuilder'), '', {
                 timeOut: 4000
             })
             return
@@ -492,7 +492,7 @@ export class ComputationComponent implements OnInit, OnChanges, OnDestroy {
     ): void {
         const message = this.translocoService.translate(messageKey, params)
         const title = this.translocoService.translate(titleKey)
-        this.toastr[type](message, title, { timeOut })
+        this.toast[type](message, title, { timeOut })
     }
 
     private isSameArtifact(a: ArtifactEntity, b: ArtifactEntity): boolean {

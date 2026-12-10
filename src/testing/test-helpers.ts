@@ -1,25 +1,16 @@
+import { signal } from '@angular/core'
+import { Toast } from '@app/shared/toast/toast.service'
 import { TranslocoTestingModule, TranslocoTestingOptions } from '@jsverse/transloco'
 import { Subject } from 'rxjs'
 import { vi } from 'vitest'
 
-export class MockToastrService {
+export class MockToastService {
     success = vi.fn(() => ({ onTap: new Subject<void>() }))
     error = vi.fn()
     warning = vi.fn()
     info = vi.fn()
-    show = vi.fn()
     clear = vi.fn()
-    remove = vi.fn()
-    toastrConfig = {
-        positionClass: 'toast-bottom-center',
-        preventDuplicates: true,
-        maxOpened: 10,
-        easeTime: 100,
-        autoDismiss: true,
-        extendedTimeOut: 2000,
-        progressBar: true,
-        closeButton: true
-    }
+    toasts = signal<Toast[]>([])
 }
 
 // Shared Transloco testing setup — pass options to override langs/config for a specific spec

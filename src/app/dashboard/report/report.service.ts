@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http'
 import { EnvironmentInjector, Injectable, inject, runInInjectionContext } from '@angular/core'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { getVectorArtifactFormat } from '@app/utils/artifact.utils'
 import { TranslocoService } from '@jsverse/transloco'
 import type { FeatureCollection } from 'geojson'
-import { ToastrService } from 'ngx-toastr'
 import { BehaviorSubject, combineLatest, map } from 'rxjs'
 import { ArtifactViewerService } from '../artifact-viewer/artifact-viewer.service'
 import { ArtifactEntity } from '../artifact/artifact.interface'
@@ -18,7 +18,7 @@ import { MapService } from '../map/map.service'
 export class ReportService {
     private http = inject(HttpClient)
     private injector = inject(EnvironmentInjector)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
     private artifactViewerService = inject(ArtifactViewerService)
     private translocoService = inject(TranslocoService)
     private mapArtifactManager = inject(MapArtifactManagerService)
@@ -58,12 +58,12 @@ export class ReportService {
         const existingIndex = this.artifacts.findIndex(a => this.getArtifactKey(a.artifact) === artifactKey)
 
         if (existingIndex >= 0) {
-            this.toastr.warning(this.translocoService.translate('report.artifactAlreadyInReport'), '', {
+            this.toast.warning(this.translocoService.translate('report.artifactAlreadyInReport'), '', {
                 timeOut: 4000
             })
             return
         } else if (this.artifacts.length >= this.MAX_ARTIFACTS) {
-            this.toastr.warning(this.translocoService.translate('report.maximumArtifactsAllowed'), '', {
+            this.toast.warning(this.translocoService.translate('report.maximumArtifactsAllowed'), '', {
                 timeOut: 4000
             })
             return

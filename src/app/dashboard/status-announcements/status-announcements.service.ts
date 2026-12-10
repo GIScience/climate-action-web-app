@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http'
 import { Injectable, inject, signal } from '@angular/core'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { formatScheduleTitle, isWithinLookaheadWindow } from '@app/utils/schedule.utils'
 import { environment } from '@environments/environment'
 import { TranslocoService } from '@jsverse/transloco'
-import { ToastrService } from 'ngx-toastr'
 import { EMPTY, Observable, catchError, concat, retry, tap, timeout } from 'rxjs'
 import { StatusNotice, ToastLevel } from './announcement.types'
 import {
@@ -48,7 +48,7 @@ const REQUEST_TIMEOUT_MS = 5000
 })
 export class StatusAnnouncementsService {
     private http = inject(HttpClient)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
     private transloco = inject(TranslocoService)
     private fallbackSchedules = inject(FallbackSchedulesService)
     private cachetUrl = environment.cachetUrl
@@ -197,12 +197,10 @@ export class StatusAnnouncementsService {
 
     // Upcoming maintenance is a dismissable heads-up toast at the top of the screen.
     private showToast({ level, title, message }: StatusNotice): void {
-        this.toastr[level](message, title || '', {
-            toastClass: 'ngx-toastr ngx-toastr--inverted',
-            positionClass: 'toast-top-center',
-            disableTimeOut: true,
-            closeButton: true,
-            tapToDismiss: true
+        this.toast[level](message, title || '', {
+            position: 'top',
+            inverted: true,
+            timeOut: 0
         })
     }
 }

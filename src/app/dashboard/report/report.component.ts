@@ -10,11 +10,11 @@ import {
     inject
 } from '@angular/core'
 import { MatIconModule } from '@angular/material/icon'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 import { LucideFileDown, LucideListX, LucideMinus, LucideX } from '@lucide/angular'
 import { TippyDirective } from '@ngneat/helipopper'
 import { NgScrollbarModule } from 'ngx-scrollbar'
-import { ToastrService } from 'ngx-toastr'
 import { ArtifactComponent } from '../artifact/artifact.component'
 import { ArtifactEntity, LegendObject } from '../artifact/artifact.interface'
 import type { LegendComponent } from '../artifact/legend/legend.component'
@@ -45,7 +45,7 @@ export class ReportComponent implements OnInit {
     private createMapService = inject(MAP_SERVICE_FACTORY)
     private ExportPDFService = inject(ExportPDFService)
     private translocoService = inject(TranslocoService)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
 
     artifacts: ArtifactEntity[] = []
     isVisible = false
@@ -182,7 +182,7 @@ export class ReportComponent implements OnInit {
 
     handleExport() {
         if (this.isMapsLoading) {
-            this.toastr.info(this.translocoService.translate('report.mapsRendering'), '', {
+            this.toast.info(this.translocoService.translate('report.mapsRendering'), '', {
                 timeOut: 4000
             })
             return

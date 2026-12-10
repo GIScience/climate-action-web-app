@@ -1,0 +1,48 @@
+@for (stack of stacks(); track stack.position) {
+    <div [class]="'toast-stack toast-stack--' + stack.position" aria-live="polite">
+        @for (toast of stack.toasts; track toast.id) {
+            <!-- Clicking the body is a pointer shortcut; the close button is the keyboard path -->
+            <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+            <div
+                [class]="'toast toast--' + toast.type"
+                [class.toast--inverted]="toast.inverted"
+                animate.enter="toast-enter"
+                animate.leave="toast-leave"
+                (click)="toastService.tap(toast)"
+                (mouseenter)="toastService.pin(toast.id)">
+                @switch (toast.type) {
+                    @case ('success') {
+                        <svg lucideCheck class="toast__icon" size="24"></svg>
+                    }
+                    @case ('error') {
+                        <svg lucideCircleX class="toast__icon" size="24"></svg>
+                    }
+                    @case ('warning') {
+                        <svg lucideTriangleAlert class="toast__icon" size="24"></svg>
+                    }
+                    @default {
+                        <svg lucideInfo class="toast__icon" size="24"></svg>
+                    }
+                }
+                <button
+                    type="button"
+                    class="toast__close"
+                    aria-label="Close"
+                    (click)="$event.stopPropagation(); toastService.dismiss(toast.id)">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                @if (toast.title) {
+                    <div class="toast__title">{{ toast.title }}</div>
+                }
+                @if (toast.enableHtml) {
+                    <div class="toast__message" role="alert" [innerHTML]="toast.message"></div>
+                } @else {
+                    <div class="toast__message" role="alert">{{ toast.message }}</div>
+                }
+                @if (toast.timeOut) {
+                    <div class="toast__progress" [style.animation-duration.ms]="toast.timeOut"></div>
+                }
+            </div>
+        }
+    </div>
+}

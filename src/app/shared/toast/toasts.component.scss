@@ -1,0 +1,128 @@
+@use 'spec/tools/rem' as *;
+
+$type-colors: (
+    success: rgba(41, 124, 41, 0.75),
+    error: rgba(156, 12, 5, 0.75),
+    info: rgba(71, 115, 163, 0.75),
+    warning: rgba(192, 112, 0, 0.75)
+);
+
+.toast-stack {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+    left: 0;
+    pointer-events: none;
+    position: fixed;
+    width: 100%;
+    z-index: 999999;
+
+    &--top {
+        top: calc(4.286rem + 0.5vw);
+    }
+
+    &--bottom {
+        bottom: calc(1.786rem + 0.5vw);
+    }
+}
+
+.toast {
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+    overflow: hidden;
+    padding: rem(10) rem(25) rem(10) rem(50);
+    pointer-events: auto;
+    position: relative;
+    width: rem(450);
+
+    @each $type, $color in $type-colors {
+        &--#{$type} {
+            background-color: $color;
+        }
+
+        &--inverted.toast--#{$type} {
+            background-color: rgba(255, 255, 255, 0.75);
+            border: 5px solid $color;
+            color: #111;
+        }
+    }
+
+    &.toast-enter {
+        animation: toastFade 100ms ease-in;
+    }
+
+    &.toast-leave {
+        animation: toastFade 100ms ease-in reverse forwards;
+    }
+
+    @keyframes toastFade {
+        from {
+            opacity: 0;
+        }
+    }
+}
+
+.toast__icon {
+    left: 15px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.toast__close {
+    background: transparent;
+    border: 0;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 0;
+    position: absolute;
+    right: rem(10);
+    text-shadow: 0 1px 0 #fff;
+    top: rem(5);
+
+    &:hover,
+    &:focus {
+        color: #000;
+        opacity: 0.4;
+    }
+
+    .toast--inverted & {
+        color: #666;
+    }
+}
+
+.toast__title {
+    font-weight: bold;
+    white-space: pre-line;
+}
+
+.toast__message {
+    overflow-wrap: break-word;
+}
+
+.toast__progress {
+    animation: toastProgress linear forwards;
+    background-color: #000;
+    bottom: 0;
+    height: 4px;
+    left: 0;
+    opacity: 0.4;
+    position: absolute;
+    transform-origin: left;
+    width: 100%;
+
+    @keyframes toastProgress {
+        to {
+            transform: scaleX(0);
+        }
+    }
+}

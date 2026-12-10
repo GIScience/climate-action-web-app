@@ -2,8 +2,8 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RouterModule } from '@angular/router'
-import { ToastrService } from 'ngx-toastr'
-import { getTranslocoTestingModule, MockToastrService } from '../../../testing/test-helpers'
+import { ToastService } from '@app/shared/toast/toast.service'
+import { getTranslocoTestingModule, MockToastService } from '../../../testing/test-helpers'
 import { StorageService } from '../../storage.service'
 import { LandingComponent } from './landing.component'
 
@@ -17,7 +17,7 @@ describe('LandingComponent', () => {
             providers: [
                 provideHttpClient(),
                 provideHttpClientTesting(),
-                { provide: ToastrService, useClass: MockToastrService }
+                { provide: ToastService, useClass: MockToastService }
             ]
         }).compileComponents()
 

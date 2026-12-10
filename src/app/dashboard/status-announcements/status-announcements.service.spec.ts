@@ -1,9 +1,9 @@
 import { provideHttpClient } from '@angular/common/http'
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing'
 import { fakeAsync, TestBed, tick } from '@angular/core/testing'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { environment } from '@environments/environment'
-import { ToastrService } from 'ngx-toastr'
-import { getTranslocoTestingModule, MockToastrService } from '../../../testing/test-helpers'
+import { getTranslocoTestingModule, MockToastService } from '../../../testing/test-helpers'
 import { StatusAnnouncementsService } from './status-announcements.service'
 
 const groupRef = (id: string) => ({ relationships: { group: { data: { type: 'componentGroups', id } } } })
@@ -36,7 +36,7 @@ const daysFromNow = (days: number) => new Date(Date.now() + days * 24 * 60 * 60 
 describe('StatusAnnouncementsService', () => {
     let service: StatusAnnouncementsService
     let httpMock: HttpTestingController
-    let toastr: MockToastrService
+    let toast: MockToastService
 
     const schedulesUrl = `${environment.cachetUrl}/api/schedules?include=components.group&filter[status]=0,1`
     const incidentsUrl = `${environment.cachetUrl}/api/incidents?include=components.group&filter[status]=0,1,2,3`
@@ -50,12 +50,12 @@ describe('StatusAnnouncementsService', () => {
                 provideHttpClient(),
                 provideHttpClientTesting(),
                 StatusAnnouncementsService,
-                { provide: ToastrService, useClass: MockToastrService }
+                { provide: ToastService, useClass: MockToastService }
             ]
         })
         service = TestBed.inject(StatusAnnouncementsService)
         httpMock = TestBed.inject(HttpTestingController)
-        toastr = TestBed.inject(ToastrService) as unknown as MockToastrService
+        toast = TestBed.inject(ToastService) as unknown as MockToastService
     })
 
     afterEach(() => {
@@ -173,22 +173,18 @@ describe('StatusAnnouncementsService', () => {
         httpMock.expectOne(incidentsUrl).flush({ data: [] })
 
         // Only the two upcoming schedules pop as dismissable toasts; the ongoing one becomes a notice.
-        expect(toastr.info).toHaveBeenCalledTimes(2)
+        expect(toast.info).toHaveBeenCalledTimes(2)
         // Upcoming (id1): dismissable toast at the top.
-        expect(toastr.info).toHaveBeenCalledWith(
+        expect(toast.info).toHaveBeenCalledWith(
             'Brief downtime expected',
             expect.stringMatching(/^DB upgrade\n\(Jun 20, 2026, 6:30\s–\s10:30\sAM UTC\)$/),
-            expect.objectContaining({
-                toastClass: 'ngx-toastr ngx-toastr--inverted',
-                positionClass: 'toast-top-center',
-                tapToDismiss: true
-            })
+            expect.objectContaining({ position: 'top', inverted: true })
         )
         // Upcoming with no end time yet (id7): still shown, title carries just the start.
-        expect(toastr.info).toHaveBeenCalledWith(
+        expect(toast.info).toHaveBeenCalledWith(
             'No end time set',
             expect.stringMatching(/^Open-ended window\n\(Jun 20, 2026, 6:30\sAM UTC\)$/),
-            expect.objectContaining({ positionClass: 'toast-top-center', tapToDismiss: true })
+            expect.objectContaining({ position: 'top' })
         )
         // In progress (id4): not a toast — surfaced in the persistent notices section instead.
         expect(service.notices()).toEqual([{ level: 'info', title: 'Live migration', message: 'Work underway' }])
@@ -242,8 +238,8 @@ describe('StatusAnnouncementsService', () => {
         })
 
         // Incidents are always ongoing → they land in the persistent notices section, never as toasts.
-        expect(toastr.error).not.toHaveBeenCalled()
-        expect(toastr.warning).not.toHaveBeenCalled()
+        expect(toast.error).not.toHaveBeenCalled()
+        expect(toast.warning).not.toHaveBeenCalled()
         expect(service.notices()).toEqual([
             {
                 level: 'error',
@@ -304,8 +300,8 @@ describe('StatusAnnouncementsService', () => {
         })
 
         // Upcoming schedule pops a toast; the ongoing incident surfaces as a notice.
-        expect(toastr.info).toHaveBeenCalledTimes(1)
-        expect(toastr.error).not.toHaveBeenCalled()
+        expect(toast.info).toHaveBeenCalledTimes(1)
+        expect(toast.error).not.toHaveBeenCalled()
         expect(service.notices()).toEqual([
             {
                 level: 'error',
@@ -353,13 +349,13 @@ describe('StatusAnnouncementsService', () => {
 
         expect(consoleError).toHaveBeenCalledWith('Failed to load maintenance schedules:', expect.anything())
 
-        expect(toastr.info).toHaveBeenCalledTimes(1)
-        expect(toastr.info).toHaveBeenCalledWith(
+        expect(toast.info).toHaveBeenCalledTimes(1)
+        expect(toast.info).toHaveBeenCalledWith(
             'Expect brief downtime.',
             expect.stringMatching(/^Scheduled maintenance\n\(.+\s–\s.+ UTC\)$/),
-            expect.objectContaining({ positionClass: 'toast-top-center', disableTimeOut: true })
+            expect.objectContaining({ position: 'top', timeOut: 0 })
         )
-        expect(toastr.warning).not.toHaveBeenCalled()
+        expect(toast.warning).not.toHaveBeenCalled()
         expect(service.notices()).toEqual([
             {
                 level: 'info',

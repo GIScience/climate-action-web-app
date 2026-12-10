@@ -20,6 +20,7 @@ import { StatusNoticesComponent } from './dashboard/status-announcements/status-
 import { TourEngine } from './dashboard/walkthrough/tour-engine.service'
 import { LanguageComponent } from './language/language.component'
 import { MobileWarningComponent } from './mobile-warning/mobile-warning.component'
+import { ToastsComponent } from './shared/toast/toasts.component'
 
 @Component({
     selector: 'app-root',
@@ -43,7 +44,8 @@ import { MobileWarningComponent } from './mobile-warning/mobile-warning.componen
         FormlyModule,
         FormlyMatDatepickerModule,
         TranslocoModule,
-        StatusNoticesComponent
+        StatusNoticesComponent,
+        ToastsComponent
     ]
 })
 export class AppComponent implements OnInit, AfterViewInit {

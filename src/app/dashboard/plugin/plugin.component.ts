@@ -13,6 +13,7 @@ import { MatDialog } from '@angular/material/dialog'
 import { MatTabsModule } from '@angular/material/tabs'
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router'
 import { AppwriteService } from '@app/auth/appwrite.service'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { formatSourceText, processSourceUrls, sortSourcesByAuthor } from '@app/utils/source.utils'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 import {
@@ -29,7 +30,6 @@ import { TippyDirective } from '@ngneat/helipopper'
 import { Models } from 'appwrite'
 import { MARKED_EXTENSIONS, MarkdownModule, MarkedRenderer, provideMarkdown } from 'ngx-markdown'
 import { NgScrollbarModule } from 'ngx-scrollbar'
-import { ToastrService } from 'ngx-toastr'
 import { EMPTY, Observable, Subscription, catchError, combineLatest, map, switchMap, tap } from 'rxjs'
 import { ComputationsIndexComponent } from '../computations-index/computations-index.component'
 import { MapArtifactManagerService } from '../map/map-artifact-manager.service'
@@ -96,7 +96,7 @@ export class PluginComponent implements AfterViewInit, OnDestroy {
     private reportService = inject(ReportService)
     private translocoService = inject(TranslocoService)
     private mapArtifactManager = inject(MapArtifactManagerService)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
 
     @ViewChild('pluginMethodologyDialog') pluginMethodologyDialog!: TemplateRef<Plugin>
     @ViewChild('pluginCreditsDialog') pluginCreditsDialog!: TemplateRef<Plugin>
@@ -166,7 +166,7 @@ export class PluginComponent implements AfterViewInit, OnDestroy {
                             this.router.navigate(['/404'], { skipLocationChange: true })
                             return EMPTY
                         }
-                        this.toastr.error(
+                        this.toast.error(
                             this.translocoService.translate('plugin.loadFailed', {
                                 plugin: this.pluginService.getPluginNameById(pluginId)
                             })

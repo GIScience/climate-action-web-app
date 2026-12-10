@@ -1,10 +1,10 @@
 import { EventEmitter } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { AppwriteDbService } from '@app/persistence/appwrite-db.service'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService } from '@jsverse/transloco'
 import { Models } from 'appwrite'
 import { IDBFactory } from 'fake-indexeddb'
-import { ToastrService } from 'ngx-toastr'
 import { BehaviorSubject, of } from 'rxjs'
 import { Mock } from 'vitest'
 import { AppwriteService } from './auth/appwrite.service'
@@ -40,7 +40,7 @@ describe('StorageService', () => {
     }
     let mockAppwriteDb: { fetchPluginRunsPaginated: Mock }
     let mockRunSyncService: { commit: Mock; scheduleDrain: Mock; drainNow: Mock }
-    let mockToastrService: { error: Mock }
+    let mockToastService: { error: Mock }
 
     beforeEach(() => {
         // Fresh IndexedDB and localStorage per test
@@ -62,7 +62,7 @@ describe('StorageService', () => {
             scheduleDrain: vi.fn(),
             drainNow: vi.fn().mockResolvedValue(undefined)
         }
-        mockToastrService = { error: vi.fn() }
+        mockToastService = { error: vi.fn() }
 
         TestBed.configureTestingModule({
             providers: [
@@ -72,7 +72,7 @@ describe('StorageService', () => {
                 { provide: AppwriteDbService, useValue: mockAppwriteDb },
                 { provide: RunSyncService, useValue: mockRunSyncService },
                 { provide: TranslocoService, useValue: { selectTranslate: vi.fn(() => of('Storage unavailable')) } },
-                { provide: ToastrService, useValue: mockToastrService }
+                { provide: ToastService, useValue: mockToastService }
             ]
         })
 
@@ -117,11 +117,9 @@ describe('StorageService', () => {
             const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
 
             const service = await createService()
-            // The toast is shown from a setTimeout, so wait for it
-            await new Promise(resolve => setTimeout(resolve, 0))
 
             expect(service.getPluginRuns()).toEqual([])
-            expect(mockToastrService.error).toHaveBeenCalledWith('Storage unavailable')
+            expect(mockToastService.error).toHaveBeenCalledWith('Storage unavailable')
             expect(mockRunSyncService.scheduleDrain).not.toHaveBeenCalled()
             consoleError.mockRestore()
         })

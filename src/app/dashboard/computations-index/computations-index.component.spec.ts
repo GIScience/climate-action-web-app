@@ -3,11 +3,11 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { ActivatedRoute, Router, RouterModule } from '@angular/router'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService } from '@jsverse/transloco'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
-import { ToastrService } from 'ngx-toastr'
 import { BehaviorSubject, of } from 'rxjs'
-import { getTranslocoTestingModule, MockToastrService } from '../../../testing/test-helpers'
+import { getTranslocoTestingModule, MockToastService } from '../../../testing/test-helpers'
 import { StorageService } from '../../storage.service'
 import { ArtifactService } from '../artifact/artifact.service'
 import { MapSearchManagerService } from '../map/map-search-manager.service'
@@ -56,7 +56,7 @@ describe('ComputationsIndexComponent', () => {
     let mockShareService: Partial<ShareService>
     let router: Router
     let translocoService: TranslocoService
-    let toastrService: ToastrService
+    let toastService: ToastService
 
     let pluginRuns$: BehaviorSubject<ComputationDatabaseEntity[]>
 
@@ -127,7 +127,7 @@ describe('ComputationsIndexComponent', () => {
                 { provide: ArtifactService, useValue: mockArtifactService },
                 { provide: MapService, useValue: mockMapService },
                 { provide: MapSearchManagerService, useValue: mockmapSearchManager },
-                { provide: ToastrService, useClass: MockToastrService },
+                { provide: ToastService, useClass: MockToastService },
                 { provide: ShareService, useValue: mockShareService },
                 {
                     provide: ActivatedRoute,
@@ -152,7 +152,7 @@ describe('ComputationsIndexComponent', () => {
         }).compileComponents()
 
         translocoService = TestBed.inject(TranslocoService)
-        toastrService = TestBed.inject(ToastrService)
+        toastService = TestBed.inject(ToastService)
         router = TestBed.inject(Router)
     })
 
@@ -272,7 +272,7 @@ describe('ComputationsIndexComponent', () => {
         )
         expect(mockPluginService.storeValidUntil).toHaveBeenCalledWith('dir-1')
         expect(component.isBookmarked('dir-1')).toBe(true)
-        expect(toastrService.success).toHaveBeenCalled()
+        expect(toastService.success).toHaveBeenCalled()
     })
 
     it('should remove a bookmark and drop the run from the list', async () => {

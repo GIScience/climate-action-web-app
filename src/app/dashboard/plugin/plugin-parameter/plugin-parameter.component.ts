@@ -44,6 +44,7 @@ import {
     Plugin
 } from '@app/dashboard/plugin/plugin.interface'
 import { PluginService } from '@app/dashboard/plugin/plugin.service'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { StorageService } from '@app/storage.service'
 import { OptionalAttributesTypeComponent } from '@app/types/dialog/optional-attributes'
 import { SupportedLanguage } from '@app/types/language.types'
@@ -74,7 +75,6 @@ import { format, isValid } from 'date-fns'
 import type { GeoJSON, Feature as GeoJSONFeature, GeoJsonTypes } from 'geojson'
 import { JSONSchema7, JSONSchema7Definition } from 'json-schema'
 import { NgScrollbarModule } from 'ngx-scrollbar'
-import { ToastrService } from 'ngx-toastr'
 import { skip, Subscription } from 'rxjs'
 import {
     AoiConstraintDescription,
@@ -170,7 +170,7 @@ interface BannerState {
 export class PluginParameterComponent implements OnInit, OnChanges, OnDestroy {
     private pluginService = inject(PluginService)
     private storageService = inject(StorageService)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
     mapService = inject(MapService)
     private ngZone = inject(NgZone)
     private formlyJsonschema = inject(FormlyJsonschema)
@@ -299,7 +299,7 @@ export class PluginParameterComponent implements OnInit, OnChanges, OnDestroy {
         } else if (this.currentSelectionMode === ExternalInput.File) {
             this.resetFileInput()
         }
-        this.toastr.info(this.translocoService.translate('pluginParameter.allSelectionsCleared'), '', {
+        this.toast.info(this.translocoService.translate('pluginParameter.allSelectionsCleared'), '', {
             timeOut: 4000
         })
     }
@@ -439,7 +439,7 @@ export class PluginParameterComponent implements OnInit, OnChanges, OnDestroy {
         const aoiName = aoi?.properties?.['name']
 
         if (!aoi) {
-            this.toastr.warning(this.translocoService.translate('pluginParameter.pleaseSelectArea'), '', {
+            this.toast.warning(this.translocoService.translate('pluginParameter.pleaseSelectArea'), '', {
                 timeOut: 4000
             })
             return
@@ -477,13 +477,13 @@ export class PluginParameterComponent implements OnInit, OnChanges, OnDestroy {
                     this.storageService.saveActiveTab('bookmarks')
                     this.pluginService.setComputeState('inactive')
 
-                    this.toastr.info(this.translocoService.translate('pluginParameter.computeRequestSent'), '', {
+                    this.toast.info(this.translocoService.translate('pluginParameter.computeRequestSent'), '', {
                         timeOut: 7000
                     })
                 } catch (error) {
                     this.isSubmitting = false
                     console.error('Failed to store computation:', error)
-                    this.toastr.error(
+                    this.toast.error(
                         this.translocoService.translate('pluginParameter.errorWhileSubmittingYourRequest'),
                         '',
                         {
@@ -496,12 +496,12 @@ export class PluginParameterComponent implements OnInit, OnChanges, OnDestroy {
                 this.isSubmitting = false
                 switch (error.status) {
                     case 401:
-                        this.toastr.error(this.translocoService.translate('pluginParameter.pleaseEnsureLoggedIn'), '', {
+                        this.toast.error(this.translocoService.translate('pluginParameter.pleaseEnsureLoggedIn'), '', {
                             timeOut: 7000
                         })
                         break
                     case 403:
-                        this.toastr.error(
+                        this.toast.error(
                             this.translocoService.translate('pluginParameter.thereIsAnIssueWithYourAccount'),
                             '',
                             {
@@ -510,7 +510,7 @@ export class PluginParameterComponent implements OnInit, OnChanges, OnDestroy {
                         )
                         break
                     case 422:
-                        this.toastr.error(
+                        this.toast.error(
                             this.translocoService.translate('pluginParameter.thereIsAnIssueWithYourSelectedArea'),
                             '',
                             {
@@ -519,7 +519,7 @@ export class PluginParameterComponent implements OnInit, OnChanges, OnDestroy {
                         )
                         break
                     case 429:
-                        this.toastr.error(
+                        this.toast.error(
                             this.translocoService.translate('pluginParameter.youHaveReachedTheMaximumNumberOfRequests'),
                             '',
                             {
@@ -528,7 +528,7 @@ export class PluginParameterComponent implements OnInit, OnChanges, OnDestroy {
                         )
                         break
                     default:
-                        this.toastr.error(
+                        this.toast.error(
                             this.translocoService.translate('pluginParameter.errorWhileSubmittingYourRequest'),
                             '',
                             {
@@ -716,7 +716,7 @@ export class PluginParameterComponent implements OnInit, OnChanges, OnDestroy {
                 this.mapService.flyToExtent(bbox(feature) as Extent)
             } catch (reason) {
                 console.error('File could not be loaded due to ', reason)
-                this.toastr.error(this.translocoService.translate('pluginParameter.fileParseError'))
+                this.toast.error(this.translocoService.translate('pluginParameter.fileParseError'))
             }
         }
 

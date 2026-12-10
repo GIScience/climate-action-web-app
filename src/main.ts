@@ -16,7 +16,6 @@ import { provideTransloco } from '@jsverse/transloco'
 import { provideTranslocoMessageformat } from '@jsverse/transloco-messageformat'
 import { popperVariation, provideTippyConfig, provideTippyLoader } from '@ngneat/helipopper/config'
 import { provideCharts, withDefaultRegisterables } from 'ng2-charts'
-import { provideToastr } from 'ngx-toastr'
 import { environment } from './environments/environment'
 import { TranslocoHttpLoader } from './transloco-loader'
 
@@ -122,17 +121,6 @@ bootstrapApplication(AppComponent, {
             }
         }),
         provideCharts(withDefaultRegisterables()),
-        provideToastr({
-            positionClass: 'toast-bottom-center',
-            extendedTimeOut: 0,
-            preventDuplicates: true,
-            includeTitleDuplicates: true,
-            maxOpened: 10,
-            easeTime: 100,
-            autoDismiss: true,
-            progressBar: true,
-            closeButton: true
-        }),
         provideHttpClient(withInterceptorsFromDi()),
         provideTransloco({
             config: {

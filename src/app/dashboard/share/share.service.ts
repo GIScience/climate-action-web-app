@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core'
 import { Params, Router } from '@angular/router'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService } from '@jsverse/transloco'
-import { ToastrService } from 'ngx-toastr'
 
 export function computationRouteCommands(pluginId: string, correlationUuid: string): string[] {
     return ['/dashboard/plugin', pluginId, 'computation', correlationUuid]
@@ -12,7 +12,7 @@ export function computationRouteCommands(pluginId: string, correlationUuid: stri
 })
 export class ShareService {
     private router = inject(Router)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
     private translocoService = inject(TranslocoService)
 
     getShareUrl(pluginId: string, correlationUuid: string, artifactFilename?: string, tag?: string): string {
@@ -26,6 +26,6 @@ export class ShareService {
 
     copyShareLink(pluginId: string, correlationUuid: string, artifactFilename?: string, tag?: string): void {
         navigator.clipboard.writeText(this.getShareUrl(pluginId, correlationUuid, artifactFilename, tag))
-        this.toastr.info(this.translocoService.translate('computationDetail.linkCopied'), '', { timeOut: 4000 })
+        this.toast.info(this.translocoService.translate('computationDetail.linkCopied'), '', { timeOut: 4000 })
     }
 }

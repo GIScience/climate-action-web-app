@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http'
 import { ElementRef, Injectable, QueryList, inject } from '@angular/core'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService } from '@jsverse/transloco'
 import type { jsPDF } from 'jspdf'
-import { ToastrService } from 'ngx-toastr'
 import { lastValueFrom } from 'rxjs'
 import { ArtifactEntity } from '../artifact/artifact.interface'
 import { ComputationBasicInfo } from '../computations-index/computation.interface'
@@ -15,7 +15,7 @@ type Html2CanvasType = typeof import('html2canvas').default
 })
 export class ExportPDFService {
     private http = inject(HttpClient)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
     private reportService = inject(ReportService)
     private translocoService = inject(TranslocoService)
 
@@ -36,9 +36,9 @@ export class ExportPDFService {
         getComputationInfo: (artifact: ArtifactEntity) => ComputationBasicInfo | undefined
     ) {
         try {
-            this.toastr.info(this.translocoService.translate('report.exportingPdf'), '', {
+            this.toast.info(this.translocoService.translate('report.exportingPdf'), '', {
                 timeOut: 30000,
-                positionClass: 'toast-top-center'
+                position: 'top'
             })
 
             const { jsPDF, html2canvas } = await this.loadPdfLibraries()
@@ -65,10 +65,10 @@ export class ExportPDFService {
             )
 
             pdf.save(`climate-action-navigator_report-${new Date().toISOString().split('T')[0]}.pdf`)
-            this.toastr.clear()
+            this.toast.clear()
         } catch (error) {
             console.error('Error exporting PDF:', error)
-            this.toastr.error(this.translocoService.translate('report.errorExportingPdf'))
+            this.toast.error(this.translocoService.translate('report.errorExportingPdf'))
         }
     }
 

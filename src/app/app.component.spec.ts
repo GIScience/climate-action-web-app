@@ -3,8 +3,8 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RouterTestingModule } from '@angular/router/testing'
-import { ToastrService } from 'ngx-toastr'
-import { getTranslocoTestingModule, MockToastrService } from '../testing/test-helpers'
+import { ToastService } from '@app/shared/toast/toast.service'
+import { getTranslocoTestingModule, MockToastService } from '../testing/test-helpers'
 import { AppComponent } from './app.component'
 import { ArtifactViewerService } from './dashboard/artifact-viewer/artifact-viewer.service'
 import { MapService } from './dashboard/map/map.service'
@@ -39,7 +39,7 @@ describe('AppComponent', () => {
                 { provide: ArtifactViewerService, useValue: mockArtifactViewerService },
                 { provide: MapService, useValue: mockMapService },
                 { provide: ReportService, useValue: mockReportService },
-                { provide: ToastrService, useClass: MockToastrService },
+                { provide: ToastService, useClass: MockToastService },
                 {
                     provide: RunSyncService,
                     useValue: {

@@ -15,6 +15,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { MatDialog } from '@angular/material/dialog'
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router'
 import { AppwriteService } from '@app/auth/appwrite.service'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { StorageService } from '@app/storage.service'
 import { SupportedLanguage } from '@app/types/language.types'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
@@ -32,7 +33,6 @@ import { Models } from 'appwrite'
 import { compareDesc } from 'date-fns'
 import { NgScrollbar, NgScrollbarModule } from 'ngx-scrollbar'
 import { NgScrollReachDrop } from 'ngx-scrollbar/reached-event'
-import { ToastrService } from 'ngx-toastr'
 import { filter } from 'rxjs'
 import {
     RunFailureDialogComponent,
@@ -79,7 +79,7 @@ export class ComputationsIndexComponent implements OnInit {
     private searchService = inject(ComputationSearchService)
     private route = inject(ActivatedRoute)
     private router = inject(Router)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
     private dialog = inject(MatDialog)
     private storageService = inject(StorageService)
     private appwriteService = inject(AppwriteService)
@@ -310,7 +310,7 @@ export class ComputationsIndexComponent implements OnInit {
                 aoi: run.aoiName,
                 id: this.formatUUID(run.correlation_uuid)
             })
-            this.toastr
+            this.toast
                 .success(message, '', { timeOut: 7000, enableHtml: true })
                 .onTap.subscribe(() =>
                     this.router.navigate(computationRouteCommands(run.pluginId || this.pluginId, run.correlation_uuid))
@@ -356,7 +356,7 @@ export class ComputationsIndexComponent implements OnInit {
         await this.pluginService.storeNewComputes(entity)
         this.upsertRuns([entity])
         this.pluginService.storeValidUntil(entity.correlation_uuid)
-        this.toastr.success(this.translocoService.translate('computationsIndex.bookmarkAdded'), '', {
+        this.toast.success(this.translocoService.translate('computationsIndex.bookmarkAdded'), '', {
             timeOut: 3000
         })
     }
@@ -366,7 +366,7 @@ export class ComputationsIndexComponent implements OnInit {
 
         this.runs.update(list => list.filter(run => run.correlation_uuid !== correlation_uuid))
 
-        this.toastr.info(this.translocoService.translate('computationsIndex.bookmarkRemoved'), '', {
+        this.toast.info(this.translocoService.translate('computationsIndex.bookmarkRemoved'), '', {
             timeOut: 3000
         })
     }

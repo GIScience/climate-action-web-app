@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing'
 import { DrawInput } from '@app/dashboard/plugin/plugin.interface'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService } from '@jsverse/transloco'
 import { MaplibreTerradrawControl } from '@watergis/maplibre-gl-terradraw'
 import type { Map as MaplibreMap } from 'maplibre-gl'
-import { ToastrService } from 'ngx-toastr'
 import { Mock } from 'vitest'
 import { MapDrawingService } from './map-drawing.service'
 
@@ -65,7 +65,7 @@ describe('MapDrawingService', () => {
     }
 
     let service: MapDrawingService
-    let mockToastr: { error: Mock }
+    let mockToast: { error: Mock }
 
     const createMockMap = (styleLoaded: boolean): MockMap => {
         const listeners = new Map<MapEvent, Set<() => void>>()
@@ -103,13 +103,13 @@ describe('MapDrawingService', () => {
         )
         mockTerraDrawInstances.length = 0
         mockStartFailures = 0
-        mockToastr = { error: vi.fn() }
+        mockToast = { error: vi.fn() }
 
         TestBed.configureTestingModule({
             providers: [
                 MapDrawingService,
                 { provide: TranslocoService, useValue: { translate: (key: string) => key } },
-                { provide: ToastrService, useValue: mockToastr }
+                { provide: ToastService, useValue: mockToast }
             ]
         })
 
@@ -243,7 +243,7 @@ describe('MapDrawingService', () => {
 
             vi.advanceTimersByTime(10000)
 
-            expect(mockToastr.error).toHaveBeenCalledTimes(1)
+            expect(mockToast.error).toHaveBeenCalledTimes(1)
             expect(service.isDrawingModeValue).toBe(false)
             expect(service.currentDrawModeValue).toBeNull()
             expect(mockMap.cursor.cursor).toBe('')
@@ -258,7 +258,7 @@ describe('MapDrawingService', () => {
 
             vi.advanceTimersByTime(10000)
 
-            expect(mockToastr.error).not.toHaveBeenCalled()
+            expect(mockToast.error).not.toHaveBeenCalled()
             expect(service.currentDrawModeValue).toBe(DrawInput.Circle)
             expect(service.isDrawingModeValue).toBe(true)
         })
@@ -272,7 +272,7 @@ describe('MapDrawingService', () => {
 
             vi.advanceTimersByTime(10000)
 
-            expect(mockToastr.error).not.toHaveBeenCalled()
+            expect(mockToast.error).not.toHaveBeenCalled()
             expect(service.isDrawingModeValue).toBe(false)
         })
     })

@@ -3,11 +3,11 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ElementRef, QueryList } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { SafeUrl } from '@angular/platform-browser'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
-import { ToastrService } from 'ngx-toastr'
 import { BehaviorSubject, Observable } from 'rxjs'
 import { Mocked, MockedFunction } from 'vitest'
-import { getTranslocoTestingModule, MockToastrService } from '../../../testing/test-helpers'
+import { getTranslocoTestingModule, MockToastService } from '../../../testing/test-helpers'
 import { ArtifactData, ArtifactEntity, ChartData, LegendObject, PlotlyChartData } from '../artifact/artifact.interface'
 import { ArtifactService } from '../artifact/artifact.service'
 import { ComputationBasicInfo } from '../computations-index/computation.interface'
@@ -91,7 +91,7 @@ describe('ReportComponent', () => {
     let reportService: Mocked<MockReportService>
     let exportPDFService: Mocked<MockExportPDFService>
     let pluginService: Mocked<MockPluginService>
-    let toastr: MockToastrService
+    let toast: MockToastService
 
     const mockArtifact: ArtifactEntity = {
         filename: 'test-123',
@@ -160,7 +160,7 @@ describe('ReportComponent', () => {
             providers: [
                 provideHttpClient(),
                 provideHttpClientTesting(),
-                { provide: ToastrService, useClass: MockToastrService },
+                { provide: ToastService, useClass: MockToastService },
                 { provide: ReportService, useValue: reportService },
                 { provide: ExportPDFService, useValue: exportPDFService },
                 { provide: PluginService, useValue: pluginService },
@@ -178,7 +178,7 @@ describe('ReportComponent', () => {
 
         fixture = TestBed.createComponent(ReportComponent)
         component = fixture.componentInstance
-        toastr = TestBed.inject(ToastrService) as unknown as MockToastrService
+        toast = TestBed.inject(ToastService) as unknown as MockToastService
         fixture.detectChanges()
     })
 
@@ -355,7 +355,7 @@ describe('ReportComponent', () => {
 
             component.handleExport()
 
-            expect(toastr.info).toHaveBeenCalled()
+            expect(toast.info).toHaveBeenCalled()
             expect(exportSpy).not.toHaveBeenCalled()
         })
 
@@ -365,7 +365,7 @@ describe('ReportComponent', () => {
 
             component.handleExport()
 
-            expect(toastr.info).not.toHaveBeenCalled()
+            expect(toast.info).not.toHaveBeenCalled()
             expect(exportSpy).toHaveBeenCalled()
         })
     })

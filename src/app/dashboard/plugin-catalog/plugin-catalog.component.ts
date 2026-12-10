@@ -14,6 +14,7 @@ import {
 } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { NavigationEnd, Router } from '@angular/router'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 import {
     LucideBike,
@@ -31,7 +32,6 @@ import { TippyDirective } from '@ngneat/helipopper'
 import type { TippyProps } from '@ngneat/helipopper/config'
 import type { Driver } from 'driver.js'
 import { NgScrollbarModule } from 'ngx-scrollbar'
-import { ToastrService } from 'ngx-toastr'
 import { filter, skip } from 'rxjs'
 import { DropdownMenuDirective } from '../../shared/dropdown-menu.directive'
 import { StorageService } from '../../storage.service'
@@ -101,7 +101,7 @@ export class PluginCatalogComponent implements OnInit {
 
     private router = inject(Router)
     private pluginService = inject(PluginService)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
     private translocoService = inject(TranslocoService)
     private artifactViewerService = inject(ArtifactViewerService)
     private mapService = inject(MapService)
@@ -257,7 +257,7 @@ export class PluginCatalogComponent implements OnInit {
     }
 
     private notifyUnavailable(): void {
-        this.toastr.error(this.translocoService.translate('pluginCatalog.unavailableToast'), '', {
+        this.toast.error(this.translocoService.translate('pluginCatalog.unavailableToast'), '', {
             timeOut: 7000
         })
     }

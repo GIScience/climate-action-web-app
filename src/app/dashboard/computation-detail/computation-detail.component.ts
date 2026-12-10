@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, OnDestroy, OnInit, inje
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { MatDialog } from '@angular/material/dialog'
 import { ActivatedRoute, Params, Router } from '@angular/router'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { StorageService } from '@app/storage.service'
 import { SupportedLanguage } from '@app/types/language.types'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
@@ -17,7 +18,6 @@ import {
 } from '@lucide/angular'
 import { TippyDirective } from '@ngneat/helipopper'
 import { NgScrollbarModule } from 'ngx-scrollbar'
-import { ToastrService } from 'ngx-toastr'
 import { Subject, catchError, map, of, switchMap, take } from 'rxjs'
 import { ArtifactViewerService } from '../artifact-viewer/artifact-viewer.service'
 import { ArtifactEntity } from '../artifact/artifact.interface'
@@ -72,7 +72,7 @@ export class ComputationDetailComponent implements OnInit, OnDestroy {
     private mapArtifactManager = inject(MapArtifactManagerService)
     private artifactViewerService = inject(ArtifactViewerService)
     private reportService = inject(ReportService)
-    private toastr = inject(ToastrService)
+    private toast = inject(ToastService)
     private translocoService = inject(TranslocoService)
     private dialog = inject(MatDialog)
     private destroyRef = inject(DestroyRef)
@@ -239,12 +239,12 @@ export class ComputationDetailComponent implements OnInit, OnDestroy {
         if (this.isBookmarked()) {
             if (!confirmUnbookmark(this.computation, this.translocoService)) return
             await this.storageService.deleteComputation(this.computation.correlation_uuid)
-            this.toastr.info(this.translocoService.translate('computationsIndex.bookmarkRemoved'), '', {
+            this.toast.info(this.translocoService.translate('computationsIndex.bookmarkRemoved'), '', {
                 timeOut: 3000
             })
         } else {
             await this.pluginService.storeNewComputes(toBookmarkEntity(this.computation))
-            this.toastr.success(this.translocoService.translate('computationsIndex.bookmarkAdded'), '', {
+            this.toast.success(this.translocoService.translate('computationsIndex.bookmarkAdded'), '', {
                 timeOut: 3000
             })
         }

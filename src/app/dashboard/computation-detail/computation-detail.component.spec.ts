@@ -4,12 +4,12 @@ import { ComponentFixture, discardPeriodicTasks, fakeAsync, flush, TestBed, tick
 import { MatDialog } from '@angular/material/dialog'
 import { By } from '@angular/platform-browser'
 import { ActivatedRoute, convertToParamMap, Router, RouterModule } from '@angular/router'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
-import { ToastrService } from 'ngx-toastr'
 import { BehaviorSubject, of, Subject, throwError } from 'rxjs'
 import { Mock, MockInstance } from 'vitest'
-import { MockToastrService } from '../../../testing/test-helpers'
+import { MockToastService } from '../../../testing/test-helpers'
 import { StorageService } from '../../storage.service'
 import { SupportedLanguage } from '../../types/language.types'
 import { ArtifactViewerService } from '../artifact-viewer/artifact-viewer.service'
@@ -179,7 +179,7 @@ describe('ComputationDetailComponent', () => {
                 { provide: ArtifactViewerService, useValue: mockArtifactViewerService },
                 { provide: ArtifactService, useValue: mockArtifactService },
                 { provide: ShareService, useValue: mockShareService },
-                { provide: ToastrService, useClass: MockToastrService },
+                { provide: ToastService, useClass: MockToastService },
                 { provide: MatDialog, useValue: mockMatDialog },
                 provideTippyLoader(() => import('tippy.js')),
                 provideTippyConfig({

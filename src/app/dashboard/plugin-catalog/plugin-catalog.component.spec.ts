@@ -2,10 +2,10 @@ import { provideHttpClient } from '@angular/common/http'
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { Router } from '@angular/router'
+import { ToastService } from '@app/shared/toast/toast.service'
 import { environment } from '@environments/environment'
 import { popperVariation, provideTippyConfig, provideTippyLoader, tooltipVariation } from '@ngneat/helipopper/config'
-import { ToastrService } from 'ngx-toastr'
-import { getTranslocoTestingModule, MockToastrService } from '../../../testing/test-helpers'
+import { getTranslocoTestingModule, MockToastService } from '../../../testing/test-helpers'
 import { ArtifactViewerService } from '../artifact-viewer/artifact-viewer.service'
 import { MapArtifactManagerService } from '../map/map-artifact-manager.service'
 import { MapService } from '../map/map.service'
@@ -51,7 +51,7 @@ describe('PluginCatalogComponent', () => {
                 { provide: MapService, useValue: { removeFocusedLayer: vi.fn(), removeComputeLayers: vi.fn() } },
                 { provide: ArtifactViewerService, useValue: { closeArtifactViewer: vi.fn() } },
                 { provide: MapArtifactManagerService, useValue: { clearTransientArtifacts: vi.fn() } },
-                { provide: ToastrService, useClass: MockToastrService },
+                { provide: ToastService, useClass: MockToastService },
                 provideTippyLoader(() => import('tippy.js')),
                 provideTippyConfig({
                     defaultVariation: 'tooltip',

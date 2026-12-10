@@ -7,6 +7,10 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 
 ## [Unreleased](https://gitlab.heigit.org/climate-action/web-app/-/compare/4.0.0...main)
 
+### Changed
+
+- Updated Angular (and associated libraries) to v22
+
 ## [4.0.0](https://gitlab.heigit.org/climate-action/web-app/-/releases/4.0.0) - 2026-11-19
 
 ### Changed
