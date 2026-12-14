@@ -21,6 +21,8 @@ COPY --chmod=755 ./conf/40-generate-env-js.sh /docker-entrypoint.d/
 
 COPY --from=build /ca-web-app/dist/browser/ /usr/share/nginx/html/
 
+RUN apk upgrade --no-cache
+
 RUN find /usr/share/nginx/html -type f \
         \( -name '*.js' -o -name '*.mjs' -o -name '*.css' -o -name '*.svg' \
         -o -name '*.html' -o -name '*.json' -o -name '*.ttf' \) \

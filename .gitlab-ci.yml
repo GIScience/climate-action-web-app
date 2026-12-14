@@ -122,8 +122,6 @@ build_staging:
                 .
         - buildah push ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:staging
         - buildah push ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:devel
-    after_script:
-        - buildah logout --all || true
 
 build_release:
     stage: build
@@ -145,8 +143,6 @@ build_release:
                 --tag ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:${CI_COMMIT_TAG} \
                 .
         - buildah push ${REGISTRY_URL}/${GROUP_NAME}/${CI_PROJECT_NAME}:${CI_COMMIT_TAG}
-    after_script:
-        - buildah logout --all || true
 
 include:
     - template: Jobs/Container-Scanning.gitlab-ci.yml
@@ -174,9 +170,9 @@ test_container_scan_threshold:
     script:
         - vulnerabilities="$(jq '.vulnerabilities | length // 0' "gl-container-scanning-report.json")"
         - |
-            if [ "$vulnerabilities" -gt "${CS_VULN_ERROR_THRESHOLD:-0}" ]; then
+            if [ "$vulnerabilities" -ge "${CS_VULN_ERROR_THRESHOLD:-0}" ]; then
               echo "ERROR: There are $vulnerabilities vulnerabilities in the built staging image. Try to reduce it below ${CS_VULN_ERROR_THRESHOLD:-0}." && exit 2;
-            elif [ "$vulnerabilities" -gt "${CS_VULN_WARN_THRESHOLD:-0}" ]; then
+            elif [ "$vulnerabilities" -ge "${CS_VULN_WARN_THRESHOLD:-0}" ]; then
               echo "WARN: There are $vulnerabilities vulnerabilities in the built staging image. Try to reduce it below ${CS_VULN_WARN_THRESHOLD:-0}." && exit 1;
             else
               echo "INFO: There are $vulnerabilities vulnerabilities in the built staging image." && exit 0;
@@ -199,10 +195,10 @@ test_dependency_audit:
         - pnpm audit --prod --json > pnpm-audit.json || true
         - vulnerabilities="$(jq '.metadata.vulnerabilities | (.high // 0) + (.critical // 0)' pnpm-audit.json)"
         - |
-            if [ "$vulnerabilities" -gt "${CS_VULN_ERROR_THRESHOLD:-0}" ]; then
-              echo "ERROR: There are $vulnerabilities high/critical vulnerabilities in the production npm dependencies. Try to reduce it to at most ${CS_VULN_ERROR_THRESHOLD:-0}." && exit 2;
-            elif [ "$vulnerabilities" -gt "${CS_VULN_WARN_THRESHOLD:-0}" ]; then
-              echo "WARN: There are $vulnerabilities high/critical vulnerabilities in the production npm dependencies. Try to reduce it to at most ${CS_VULN_WARN_THRESHOLD:-0}." && exit 1;
+            if [ "$vulnerabilities" -ge "${CS_VULN_ERROR_THRESHOLD:-0}" ]; then
+              echo "ERROR: There are $vulnerabilities high/critical vulnerabilities in the production npm dependencies. Try to reduce it below ${CS_VULN_ERROR_THRESHOLD:-0}." && exit 2;
+            elif [ "$vulnerabilities" -ge "${CS_VULN_WARN_THRESHOLD:-0}" ]; then
+              echo "WARN: There are $vulnerabilities high/critical vulnerabilities in the production npm dependencies. Try to reduce it below ${CS_VULN_WARN_THRESHOLD:-0}." && exit 1;
             else
               echo "INFO: There are $vulnerabilities high/critical vulnerabilities in the production npm dependencies." && exit 0;
             fi
