@@ -20,8 +20,8 @@ describe('PlotlyChartComponent', () => {
     it('should handle input data correctly', () => {
         const mockData = {
             data: {
-                data: [{ type: 'scatter', x: [1, 2, 3], y: [4, 5, 6] }],
-                layout: { title: 'Test Chart' }
+                data: [{ type: 'scatter' as const, x: [1, 2, 3], y: [4, 5, 6] }],
+                layout: { title: { text: 'Test Chart' } }
             },
             artifact: {
                 name: 'Test Chart',

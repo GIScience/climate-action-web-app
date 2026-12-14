@@ -10,7 +10,7 @@ import {
     ViewChild
 } from '@angular/core'
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
-import type { Data, Layout, PlotlyInstance } from 'plotly.js-strict-dist'
+import type { Data, Layout, PlotlyHTMLElement } from 'plotly.js-strict-dist'
 import { Subscription } from 'rxjs'
 import { Artifact, PlotlyChartData } from '../artifact.interface'
 
@@ -43,7 +43,7 @@ export class PlotlyChartComponent implements OnInit, AfterViewInit, OnDestroy {
     private readonly fullscreenClass = 'in-app-full'
 
     private Plotly: PlotlyModule | null = null
-    private plotlyInstance: PlotlyInstance | null = null
+    private plotlyInstance: PlotlyHTMLElement | null = null
     private langSubscription: Subscription | null = null
     private isFullscreen = false
     private originalParent: HTMLElement | null = null
@@ -83,10 +83,7 @@ export class PlotlyChartComponent implements OnInit, AfterViewInit, OnDestroy {
             removeInjectedMaplibreStyles()
 
             const deLocale = await import('plotly.js-locales/de')
-            // Type assertion needed as the register method exists but isn't in strict dist typings
-            ;(this.Plotly.default as unknown as { register: (locale: typeof deLocale.default) => void }).register(
-                deLocale.default
-            )
+            this.Plotly.default.register(deLocale.default)
 
             const currentLang = this.translocoService.getActiveLang()
 
@@ -109,10 +106,19 @@ export class PlotlyChartComponent implements OnInit, AfterViewInit, OnDestroy {
                         width: 1500,
                         scale: 1.5
                     },
-                    modeBarButtonsToRemove: ['zoom', 'pan', 'select', 'lasso2d', 'autoscale'],
+                    modeBarButtonsToRemove: [
+                        'zoom2d',
+                        'zoom3d',
+                        'pan2d',
+                        'pan3d',
+                        'select2d',
+                        'lasso2d',
+                        'autoScale2d'
+                    ],
                     modeBarButtonsToAdd: [
                         {
                             name: fullscreenTooltip,
+                            title: fullscreenTooltip,
                             icon: this.fullscreenIcon,
                             click: this.toggleFullscreen
                         }

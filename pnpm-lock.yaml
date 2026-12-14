@@ -393,6 +393,9 @@ importers:
       lint-staged:
         specifier: ^17.0.0
         version: 17.6.3
+      plotly.js-dist-min:
+        specifier: 4.3.1
+        version: 4.3.1
       prettier:
         specifier: ^3.4.2
         version: 3.10.2
@@ -2706,6 +2709,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -3709,6 +3713,9 @@ packages:
   pixelmatch@7.2.0:
     resolution: {integrity: sha512-xhcb4yHu9sM/G7foGzoLtXYcC0zHEaOXXjRKhGup0fw78Nf2Tkiapv4EQyMzrbcmQPsllAI7DbFY2UT7PlI9Pg==}
     hasBin: true
+
+  plotly.js-dist-min@4.3.1:
+    resolution: {integrity: sha512-l+I30mRR6RGc531WCrXHl2E8K17lVvsWBQFkYzz870FudpGLY3g3W/fgU97fP1Pt2fZXAV90miV56AvMufA9Eg==}
 
   plotly.js-locales@4.3.1:
     resolution: {integrity: sha512-gQcWpP4fhkZsdBsWwkrdjr7ubHX405W51hkRfChYu9Gfud1euPUL4OeoOvOtgBnjv49Qt8ODyL5yVA3T8Vzixw==}
@@ -7895,6 +7902,8 @@ snapshots:
   pixelmatch@7.2.0:
     dependencies:
       pngjs: 7.0.0
+
+  plotly.js-dist-min@4.3.1: {}
 
   plotly.js-locales@4.3.1: {}
 

@@ -100,6 +100,7 @@
         "husky": "^9.1.7",
         "jsdom": "^31.0.0",
         "lint-staged": "^17.0.0",
+        "plotly.js-dist-min": "4.3.1",
         "prettier": "^3.4.2",
         "prettier-plugin-css-order": "^2.1.2",
         "prettier-plugin-organize-imports": "^4.1.0",
