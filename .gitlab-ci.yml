@@ -225,4 +225,4 @@ deploy_staging:
               restart --kind Deployment \
               --server ${ARGOCD_SERVER} \
               --auth-token ${ARGOCD_AUTH_TOKEN}\
-              --resource-name can-${CI_PROJECT_NAME}
+              --resource-name ${CI_PROJECT_NAME}-deployment
