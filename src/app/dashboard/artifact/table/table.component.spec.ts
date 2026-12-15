@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testin
 import { By } from '@angular/platform-browser'
 import { of } from 'rxjs'
 import { Mocked } from 'vitest'
+import { getTranslocoTestingModule } from '../../../../testing/test-helpers'
 import { TableComponent } from './table.component'
 
 describe('TableComponent', () => {
@@ -17,7 +18,7 @@ describe('TableComponent', () => {
         } as unknown as Mocked<HttpClient>
 
         TestBed.configureTestingModule({
-            imports: [TableComponent],
+            imports: [TableComponent, getTranslocoTestingModule()],
             providers: [
                 {
                     provide: HttpClient,

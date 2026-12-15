@@ -177,7 +177,9 @@
     "artifact": {
         "abstract": "Abstract",
         "detailedDescription": "Detailed Description",
-        "sources": "Sources"
+        "sources": "Sources",
+        "emptyTable": "This table contains no data.",
+        "loadFailed": "This result could not be loaded. Please try again."
     },
     "plotlyChart": {
         "tooltip": {

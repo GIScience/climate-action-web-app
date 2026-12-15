@@ -29,9 +29,9 @@ import {
     LucideX
 } from '@lucide/angular'
 import { NgScrollbarModule } from 'ngx-scrollbar'
-import { Observable, Subscription, take } from 'rxjs'
+import { Subscription, take } from 'rxjs'
 import { ArtifactViewerService } from '../artifact-viewer/artifact-viewer.service'
-import { ArtifactData, ArtifactEntity, ChartData, PlotlyChartData } from '../artifact/artifact.interface'
+import { ArtifactEntity } from '../artifact/artifact.interface'
 import { ArtifactService } from '../artifact/artifact.service'
 import { MarkdownComponent } from '../artifact/markdown/markdown.component'
 import { ComputationBasicInfo, ComputationDisplayEntity } from '../computations-index/computation.interface'
@@ -93,7 +93,6 @@ export class ComputationComponent implements OnInit, OnChanges, OnDestroy {
         sources: ArtifactEntity['sources']
     }>
 
-    private artifactFetchSubscription: Subscription | undefined
     private reportVisibilitySubscription: Subscription | undefined
     isReportVisible = false
     // What this component itself opened; stops the host's echo of it from re-opening it
@@ -120,7 +119,6 @@ export class ComputationComponent implements OnInit, OnChanges, OnDestroy {
     }
 
     ngOnDestroy(): void {
-        this.artifactFetchSubscription?.unsubscribe()
         this.reportVisibilitySubscription?.unsubscribe()
     }
 
@@ -225,39 +223,7 @@ export class ComputationComponent implements OnInit, OnChanges, OnDestroy {
     private renderArtifact(artifact: ArtifactEntity) {
         const isMapArtifact = this.mapArtifactManager.isMapArtifact(artifact.modality)
 
-        // Allow for any type of report
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const waitForArtifactFetch = (observable: Observable<any>, dataCheck: (data: any) => boolean) => {
-            this.artifactFetchSubscription?.unsubscribe()
-            this.artifactFetchSubscription = observable.subscribe({
-                next: data => {
-                    if (dataCheck(data)) {
-                        artifact.isLoading = false
-                        this.artifactFetchSubscription?.unsubscribe()
-                        this.artifactFetchSubscription = undefined
-                    }
-                },
-                error: err => {
-                    console.error('Error fetching artifact:', err)
-                    artifact.isLoading = false
-                    this.artifactFetchSubscription?.unsubscribe()
-                    this.artifactFetchSubscription = undefined
-                }
-            })
-        }
-
-        const artifactTypeMap = {
-            IMAGE: { observable: this.artifactService.image, check: (data: ArtifactData | null) => !!data?.url },
-            MARKDOWN: { observable: this.artifactService.markdown, check: (data: ArtifactData | null) => !!data?.url },
-            TABLE: { observable: this.artifactService.table, check: (data: ArtifactData | null) => !!data?.url },
-            CHART: { observable: this.artifactService.chart, check: (data: ChartData | null) => !!data },
-            CHART_PLOTLY: {
-                observable: this.artifactService.plotlyChart,
-                check: (data: PlotlyChartData | null) => !!data
-            }
-        }
-
-        if (artifact.modality === 'VECTOR_MAP_LAYER' || artifact.modality === 'RASTER_MAP_LAYER') {
+        if (isMapArtifact) {
             this.artifactViewerService.isViewerVisible = false
             artifact.isLoading = true
 
@@ -268,16 +234,8 @@ export class ComputationComponent implements OnInit, OnChanges, OnDestroy {
                 })
                 this.artifactService.fetchArtifact(artifact)
             })
-        } else if (
-            artifact.modality === 'CHART' ||
-            artifact.modality === 'CHART_PLOTLY' ||
-            artifact.modality === 'TABLE' ||
-            artifact.modality === 'IMAGE' ||
-            artifact.modality === 'MARKDOWN'
-        ) {
+        } else {
             this.artifactViewerService.isViewerVisible = true
-            const { observable, check } = artifactTypeMap[artifact.modality]
-            waitForArtifactFetch(observable, check)
             this.artifactService.fetchArtifact(artifact, { setLoading: true })
         }
 

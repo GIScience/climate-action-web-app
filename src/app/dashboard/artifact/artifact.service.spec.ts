@@ -1,7 +1,9 @@
 import { HttpClient } from '@angular/common/http'
 import { TestBed } from '@angular/core/testing'
-import { firstValueFrom, of } from 'rxjs'
+import { ToastService } from '@app/shared/toast/toast.service'
+import { firstValueFrom, of, throwError } from 'rxjs'
 import { Mock } from 'vitest'
+import { getTranslocoTestingModule, MockToastService } from '../../../testing/test-helpers'
 import { Artifact, ChartData, LegendObject, PlotlyChartData } from './artifact.interface'
 import { ArtifactService } from './artifact.service'
 
@@ -52,11 +54,13 @@ describe('ArtifactService', () => {
         }
 
         TestBed.configureTestingModule({
+            imports: [getTranslocoTestingModule()],
             providers: [
                 {
                     provide: HttpClient,
                     useValue: httpClientSpy
-                }
+                },
+                { provide: ToastService, useClass: MockToastService }
             ]
         })
         service = TestBed.inject(ArtifactService)
@@ -155,6 +159,19 @@ describe('ArtifactService', () => {
         expect(httpClientSpy.get).toHaveBeenCalledWith(
             expect.stringContaining(`/store/${correlation_uuid}/${store_uuid}`)
         )
+    })
+
+    it('should clear the loading state and show a toast when a fetch fails', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => undefined)
+        httpClientSpy.get.mockReturnValue(throwError(() => new Error('boom')))
+        const artifact = { ...test_artifact }
+
+        service.fetchArtifact(artifact, { setLoading: true })
+        expect(artifact.isLoading).toBe(true)
+
+        await new Promise(resolve => setTimeout(resolve))
+        expect(artifact.isLoading).toBe(false)
+        expect(TestBed.inject(ToastService).error).toHaveBeenCalledTimes(1)
     })
 
     it('should augment legend', async () => {

@@ -4,6 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { MapService } from '@app/dashboard/map/map.service'
 import * as maplibregl from 'maplibre-gl'
 import { Mocked } from 'vitest'
+import { getTranslocoTestingModule } from '../../../../testing/test-helpers'
 import { RasterComponent } from './raster.component'
 
 describe('RasterComponent', () => {
@@ -17,7 +18,7 @@ describe('RasterComponent', () => {
         } as unknown as Mocked<MapService>
 
         await TestBed.configureTestingModule({
-            imports: [RasterComponent],
+            imports: [RasterComponent, getTranslocoTestingModule()],
             providers: [
                 provideHttpClient(),
                 provideHttpClientTesting(),

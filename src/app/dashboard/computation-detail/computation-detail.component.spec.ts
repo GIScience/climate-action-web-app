@@ -145,15 +145,10 @@ describe('ComputationDetailComponent', () => {
         } as Partial<ArtifactViewerService>
 
         mockArtifactService = {
-            image: new BehaviorSubject(null),
-            markdown: new BehaviorSubject(null),
-            table: new BehaviorSubject(null),
-            chart: new BehaviorSubject(null),
-            plotlyChart: new BehaviorSubject(null),
             fetchArtifact: vi.fn(),
             clearLegend: vi.fn(),
             getLegend: vi.fn()
-        } as unknown as Partial<ArtifactService>
+        } as Partial<ArtifactService>
 
         mockShareService = {
             copyShareLink: vi.fn()

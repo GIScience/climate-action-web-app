@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http'
 import { ChangeDetectionStrategy, Component, Input, OnInit, ViewEncapsulation, inject } from '@angular/core'
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser'
 import { Remarkable } from 'remarkable'
+import { ArtifactService } from '../artifact.service'
 
 @Component({
     selector: 'app-markdown',
@@ -14,6 +15,7 @@ import { Remarkable } from 'remarkable'
 export class MarkdownComponent implements OnInit {
     private http = inject(HttpClient)
     private sanitizer = inject(DomSanitizer)
+    private artifactService = inject(ArtifactService)
 
     @Input() url: string | undefined
     @Input() rawMarkdown: string | undefined
@@ -44,7 +46,7 @@ export class MarkdownComponent implements OnInit {
                 next: data => {
                     this.parseMarkdown(data)
                 },
-                error: error => console.error('Error fetching markdown content:', error)
+                error: error => this.artifactService.handleLoadError('Error fetching markdown content:', error)
             })
         } else {
             console.error('URL is undefined')

@@ -1,7 +1,9 @@
 import { HttpClient } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core'
 import { SafeUrl } from '@angular/platform-browser'
-import { BehaviorSubject, switchMap } from 'rxjs'
+import { ToastService } from '@app/shared/toast/toast.service'
+import { TranslocoService } from '@jsverse/transloco'
+import { BehaviorSubject, Subscription, switchMap } from 'rxjs'
 import { StoreService } from '../store/store.service'
 import { Artifact, ArtifactData, ChartData, LegendObject, PlotlyChartData } from './artifact.interface'
 
@@ -11,6 +13,8 @@ import { Artifact, ArtifactData, ChartData, LegendObject, PlotlyChartData } from
 export class ArtifactService {
     private http = inject(HttpClient)
     private storeService = inject(StoreService)
+    private toast = inject(ToastService)
+    private translocoService = inject(TranslocoService)
 
     currentUrl: string | null = null
     downloadJsonHref: SafeUrl | null = null
@@ -45,20 +49,20 @@ export class ArtifactService {
     })
     plotlyChart = this.plotlyChartSubject.asObservable()
 
-    getMarkdown(artifact: Artifact): void {
-        this.resolveAndPublish(this.markdownSubject, artifact, artifact.filename)
+    getMarkdown(artifact: Artifact): Subscription {
+        return this.resolveAndPublish(this.markdownSubject, artifact, artifact.filename)
     }
 
-    getImage(artifact: Artifact): void {
-        this.resolveAndPublish(this.imageSubject, artifact, artifact.filename)
+    getImage(artifact: Artifact): Subscription {
+        return this.resolveAndPublish(this.imageSubject, artifact, artifact.filename)
     }
 
-    getTable(artifact: Artifact): void {
-        this.resolveAndPublish(this.tableSubject, artifact, artifact.filename)
+    getTable(artifact: Artifact): Subscription {
+        return this.resolveAndPublish(this.tableSubject, artifact, artifact.filename)
     }
 
-    getChart(artifact: Artifact): void {
-        this.storeService
+    getChart(artifact: Artifact): Subscription {
+        return this.storeService
             .getArtifactS3Url(artifact.correlation_uuid, artifact.filename)
             .pipe(switchMap(url => this.http.get<ChartData>(url)))
             .subscribe({
@@ -68,13 +72,13 @@ export class ArtifactService {
                         artifact: artifact
                     })
                 },
-                error: error => console.error(`Error fetching chart ${artifact.filename}:`, error)
+                error: error => this.handleLoadError(`Error fetching chart ${artifact.filename}:`, error)
             })
     }
 
-    getPlotlyChart(artifact: Artifact): void {
+    getPlotlyChart(artifact: Artifact): Subscription {
         const filename = artifact.attachments.display_filename || artifact.filename
-        this.storeService
+        return this.storeService
             .getArtifactS3Url(artifact.correlation_uuid, filename)
             .pipe(switchMap(url => this.http.get<PlotlyChartData>(url)))
             .subscribe({
@@ -84,29 +88,34 @@ export class ArtifactService {
                         artifact: artifact
                     })
                 },
-                error: error => console.error(`Error fetching chart ${artifact.filename}:`, error)
+                error: error => this.handleLoadError(`Error fetching chart ${artifact.filename}:`, error)
             })
     }
 
-    getRaster(artifact: Artifact): void {
+    getRaster(artifact: Artifact): Subscription {
         const filename = artifact.attachments.display_filename || artifact.filename
-        this.resolveAndPublish(this.rasterSubject, artifact, filename)
+        return this.resolveAndPublish(this.rasterSubject, artifact, filename)
     }
 
-    getVector(artifact: Artifact): void {
+    getVector(artifact: Artifact): Subscription {
         const filename = artifact.attachments.display_filename || artifact.filename
-        this.resolveAndPublish(this.vectorSubject, artifact, filename)
+        return this.resolveAndPublish(this.vectorSubject, artifact, filename)
     }
 
     private resolveAndPublish(
         subject: BehaviorSubject<ArtifactData | null>,
         artifact: Artifact,
         filename: string
-    ): void {
-        this.storeService.getArtifactS3Url(artifact.correlation_uuid, filename).subscribe({
+    ): Subscription {
+        return this.storeService.getArtifactS3Url(artifact.correlation_uuid, filename).subscribe({
             next: url => subject.next({ url, ...artifact }),
-            error: error => console.error(`Error resolving store URL for ${filename}:`, error)
+            error: error => this.handleLoadError(`Error resolving store URL for ${filename}:`, error)
         })
+    }
+
+    handleLoadError(message: string, error: unknown): void {
+        console.error(message, error)
+        this.toast.error(this.translocoService.translate('artifact.loadFailed'))
     }
 
     fetchArtifact(artifact: Artifact, options: { setLoading?: boolean } = {}): void {
@@ -120,30 +129,31 @@ export class ArtifactService {
             this.currentUrl = null
             this.downloadJsonHref = null
 
-            switch (artifact.modality) {
-                case 'MARKDOWN':
-                    this.getMarkdown(artifact)
-                    break
-                case 'IMAGE':
-                    this.getImage(artifact)
-                    break
-                case 'TABLE':
-                    this.getTable(artifact)
-                    break
-                case 'VECTOR_MAP_LAYER':
-                    this.getVector(artifact)
-                    break
-                case 'RASTER_MAP_LAYER':
-                    this.getRaster(artifact)
-                    break
-                case 'CHART':
-                    this.getChart(artifact)
-                    break
-                case 'CHART_PLOTLY':
-                    this.getPlotlyChart(artifact)
-                    break
+            const subscription = this.fetchByModality(artifact)
+            if (options.setLoading) {
+                // Runs on success and on failure
+                subscription.add(() => (artifact.isLoading = false))
             }
         })
+    }
+
+    private fetchByModality(artifact: Artifact): Subscription {
+        switch (artifact.modality) {
+            case 'MARKDOWN':
+                return this.getMarkdown(artifact)
+            case 'IMAGE':
+                return this.getImage(artifact)
+            case 'TABLE':
+                return this.getTable(artifact)
+            case 'VECTOR_MAP_LAYER':
+                return this.getVector(artifact)
+            case 'RASTER_MAP_LAYER':
+                return this.getRaster(artifact)
+            case 'CHART':
+                return this.getChart(artifact)
+            case 'CHART_PLOTLY':
+                return this.getPlotlyChart(artifact)
+        }
     }
 
     clearLegend(): void {

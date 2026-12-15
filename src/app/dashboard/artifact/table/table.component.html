@@ -1,5 +1,5 @@
 <div class="table-artifact-item">
-    @if (csvData.length > 0) {
+    @if (csvData?.length) {
         <table class="artifact-table table-bordered table-hover">
             <thead>
                 @for (record of csvData | slice: 0 : 1; track record) {
@@ -22,8 +22,7 @@
                 }
             </tbody>
         </table>
-    }
-    @if (csvData.length === 0) {
-        <div>No CSV data available.</div>
+    } @else if (csvData) {
+        <div>{{ 'artifact.emptyTable' | transloco }}</div>
     }
 </div>

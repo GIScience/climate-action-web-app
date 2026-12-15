@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { of } from 'rxjs'
 import { Mocked } from 'vitest'
+import { getTranslocoTestingModule } from '../../../../testing/test-helpers'
 import { MarkdownComponent } from './markdown.component'
 
 describe('MarkdownComponent', () => {
@@ -16,7 +17,7 @@ describe('MarkdownComponent', () => {
         } as unknown as Mocked<HttpClient>
 
         TestBed.configureTestingModule({
-            imports: [MarkdownComponent],
+            imports: [MarkdownComponent, getTranslocoTestingModule()],
             providers: [
                 {
                     provide: HttpClient,
