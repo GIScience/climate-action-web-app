@@ -6,7 +6,6 @@ import type { Feature as GeoJSONFeature, MultiPolygon } from 'geojson'
 import { BehaviorSubject, map, Observable, of, throwError } from 'rxjs'
 import { catchError, concatMap, delay, retryWhen, shareReplay, tap, timeout } from 'rxjs/operators'
 import { StorageService } from '../../storage.service'
-import { derivePluginNameFromId } from '../../utils/string.utils'
 import { ComputationRunState, ComputationRunStateInfo } from '../common/status.types'
 import {
     ComputationDatabaseEntity,
@@ -58,13 +57,15 @@ export class PluginService {
     }
 
     getPluginNameById(pluginId: string): string {
-        return this.pluginNameCache.get(pluginId) || derivePluginNameFromId(pluginId)
+        return this.pluginNameCache.get(pluginId) || pluginId
     }
 
     getPluginDetails(pluginName: string): Observable<Plugin> {
-        return this.http.get<Plugin>(`${this.apiUrl}/plugin/${pluginName}`, {
-            params: { lang: this.translocoService.getActiveLang() }
-        })
+        return this.http
+            .get<Plugin>(`${this.apiUrl}/plugin/${pluginName}`, {
+                params: { lang: this.translocoService.getActiveLang() }
+            })
+            .pipe(tap(plugin => this.pluginNameCache.set(plugin.id, plugin.name)))
     }
 
     computePlugin(pluginId: string, params: object): Observable<ComputationID> {

@@ -166,11 +166,7 @@ export class PluginComponent implements AfterViewInit, OnDestroy {
                             this.router.navigate(['/404'], { skipLocationChange: true })
                             return EMPTY
                         }
-                        this.toast.error(
-                            this.translocoService.translate('plugin.loadFailed', {
-                                plugin: this.pluginService.getPluginNameById(pluginId)
-                            })
-                        )
+                        this.toast.error(this.translocoService.translate('plugin.loadFailed'))
                         this.router.navigate(
                             this.loadedPluginId ? ['/dashboard/plugin', this.loadedPluginId] : ['/dashboard'],
                             { replaceUrl: true }

@@ -79,7 +79,6 @@ export class AppwriteService {
                 prefs: {}
             } as Models.User<Models.Preferences>
 
-            sessionStorage.setItem('initialSyncCompleted', 'true')
             this._user.next(mockUser)
             return true
         }
@@ -116,7 +115,6 @@ export class AppwriteService {
         try {
             await this.account.deleteSession('current')
             this.onLogout.emit()
-            sessionStorage.removeItem('initialSyncCompleted')
             sessionStorage.removeItem('api_key_cache')
         } catch (error) {
             console.error('Error deleting session:', error)

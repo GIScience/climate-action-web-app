@@ -63,7 +63,7 @@
         "loginToCompute": "Bitte melde dich an, um eine Berechnung zu starten.",
         "offline": "Dieses Analysewerkzeug ist derzeit offline.",
         "offlineNewCompute": "Dieses Analysewerkzeug ist derzeit offline. Bitte versuche es später erneut.",
-        "loadFailed": "Das Analysewerkzeug '{{ plugin }}' konnte nicht geladen werden. Bitte versuche es später erneut.",
+        "loadFailed": "Dieses Analysewerkzeug konnte nicht geladen werden. Bitte versuche es später erneut.",
         "computePanel": "Berechnung konfigurieren",
         "computeStart": "Berechnung starten",
         "computeSubmitting": "Wird gesendet…",

@@ -6,8 +6,6 @@ import { MatExpansionModule } from '@angular/material/expansion'
 import { DrawInput, ExternalInput, Plugin } from '@app/dashboard/plugin/plugin.interface'
 import { ToastService } from '@app/shared/toast/toast.service'
 import { TranslocoService } from '@jsverse/transloco'
-import { FormlyMaterialModule } from '@ngx-formly/material'
-import { FormlyMatDatepickerModule } from '@ngx-formly/material/datepicker'
 import bbox from '@turf/bbox'
 import type { GeoJSON, Feature as GeoJSONFeature, GeoJsonTypes, LineString, Polygon } from 'geojson'
 import { JSONSchema7 } from 'json-schema'
@@ -59,8 +57,6 @@ describe('PluginParameterComponent', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [
-                FormlyMatDatepickerModule,
-                FormlyMaterialModule,
                 MatExpansionModule,
                 PluginParameterComponent,
                 ReactiveFormsModule,

@@ -9,9 +9,6 @@ import { Title } from '@angular/platform-browser'
 import { RouterLink, RouterOutlet } from '@angular/router'
 import { environment } from '@environments/environment'
 import { TranslocoModule } from '@jsverse/transloco'
-import { FormlyModule } from '@ngx-formly/core'
-import { FormlyMaterialModule } from '@ngx-formly/material'
-import { FormlyMatDatepickerModule } from '@ngx-formly/material/datepicker'
 import { default as packageInfo } from '../../package.json'
 import { AccountComponent } from './account/account.component'
 import { DashboardService } from './dashboard/dashboard.service'
@@ -34,15 +31,12 @@ import { ToastsComponent } from './shared/toast/toasts.component'
         ReactiveFormsModule,
         RouterOutlet,
         RouterLink,
-        FormlyMaterialModule,
         MatDateFnsModule,
         MatExpansionModule,
         MobileWarningComponent,
         MatDialogModule,
         AccountComponent,
         LanguageComponent,
-        FormlyModule,
-        FormlyMatDatepickerModule,
         TranslocoModule,
         StatusNoticesComponent,
         ToastsComponent

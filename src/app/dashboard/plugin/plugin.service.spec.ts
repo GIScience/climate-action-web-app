@@ -155,8 +155,8 @@ describe('PluginService', () => {
         expect(service.getPluginNameById('blueprint_plugin')).toBe('Test 1')
     })
 
-    it('should fall back to derivePluginNameFromId for uncached plugins', () => {
-        expect(service.getPluginNameById('carbon_footprint_calculator')).toBe('Carbon Footprint Calculator')
+    it('should fall back to the plugin ID for uncached plugins', () => {
+        expect(service.getPluginNameById('carbon_footprint_calculator')).toBe('carbon_footprint_calculator')
     })
 
     it('should get single plugin', () => {
@@ -167,6 +167,7 @@ describe('PluginService', () => {
         })
 
         expect(httpClientSpy.get).toHaveBeenCalledTimes(1)
+        expect(service.getPluginNameById('blueprint_plugin')).toBe('Test 1')
     })
 
     it('should invoke plugin computation', () => {

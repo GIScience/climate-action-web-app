@@ -64,7 +64,10 @@ export class LandingComponent implements OnInit {
             await this.storageService.ready
             if (this.storageService.getPluginRuns().length === 0) return
 
-            const page = await firstValueFrom(this.pluginService.getSearch(undefined, null, DISCOVERY_COUNT))
+            const [page] = await Promise.all([
+                firstValueFrom(this.pluginService.getSearch(undefined, null, DISCOVERY_COUNT)),
+                firstValueFrom(this.pluginService.getPlugins())
+            ])
             this.discoveries = cachedDiscoveries = page.items
         } catch (error) {
             console.error('Error loading discoveries:', error)
