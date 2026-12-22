@@ -1,19 +1,26 @@
 import {
+    HD_DONUT_UUID,
     mockGeoJsonComputationJinrongjie,
-    mockGeoJsonComputationWestChangan,
     mockGeoJsonDetourFactorsJinrongjie,
     mockGeoJsonJinrongjie,
-    mockGeoJsonWestChangan,
     mockGeoTiff,
     mockGeoTiffComputation,
+    mockHdDonutComputation,
+    mockHdDonutPoints,
+    mockNeuenheimSquareComputation,
+    mockNeuenheimSquarePoints,
     mockPluginBlueprint,
     mockPluginsList,
     mockRegionSelection,
     mockSimpleGeoJson,
-    mockSimpleGeoJsonComputation
+    mockSimpleGeoJsonComputation,
+    NEUENHEIM_SQUARE_UUID
 } from '../support/interceptors'
 import { beforeCompareSnapshots } from '../support/pre-test-cleanup'
 import { seedLocalStorage, visitPluginPage } from '../support/visit'
+
+const SNAPSHOT_IGNORED_ELEMENTS =
+    '.dashboard__left-column, .dashboard__middle-column, .dashboard__right-column, .maplibregl-control-container, .child-computations, .child-computations-wrapper, .toast-stack'
 
 describe('mapService', () => {
     it('display the layerswitcher', () => {
@@ -138,9 +145,7 @@ describe('mapService', () => {
         mockGeoJsonComputationJinrongjie()
         mockGeoJsonJinrongjie()
 
-        beforeCompareSnapshots(
-            '.dashboard__left-column, .dashboard__middle-column, .dashboard__right-column, .maplibregl-control-container, .child-computations, .child-computations-wrapper, .toast-stack'
-        )
+        beforeCompareSnapshots(SNAPSHOT_IGNORED_ELEMENTS)
 
         visitPluginPage([
             {
@@ -165,58 +170,60 @@ describe('mapService', () => {
         cy.compareSnapshot('geojson', 0.05)
     })
 
-    it('should be able to pin two map artifacts correctly ', () => {
+    it('should be able to pin two map artifacts and punch FoW holes correctly', () => {
         mockPluginsList()
         mockPluginBlueprint()
-        mockGeoJsonComputationJinrongjie()
-        mockGeoJsonComputationWestChangan()
-        mockGeoJsonJinrongjie()
-        mockGeoJsonWestChangan()
+        mockHdDonutComputation()
+        mockNeuenheimSquareComputation()
+        mockHdDonutPoints()
+        mockNeuenheimSquarePoints()
+
+        beforeCompareSnapshots(SNAPSHOT_IGNORED_ELEMENTS)
 
         visitPluginPage([
             {
-                correlation_uuid: '3495b256-6ebc-4cd1-a2f5-8216f57f7f85',
+                correlation_uuid: NEUENHEIM_SQUARE_UUID,
                 pluginId: 'plugin_blueprint',
-                request_ts: '2024-08-07T12:43:08.373Z',
+                request_ts: '2026-12-16T10:39:42.016729Z',
                 flags: [],
                 state: 'ACTIVE',
                 status: 'SUCCESS',
-                aoiName: '金融街街道'
+                aoiName: 'Neuenheim Square'
             },
             {
-                correlation_uuid: '0f4552a1-79c4-452c-9e01-3c33a9bae0e8',
+                correlation_uuid: HD_DONUT_UUID,
                 pluginId: 'plugin_blueprint',
-                request_ts: '2023-05-25T16:57:52Z',
+                request_ts: '2026-12-16T10:38:10.838078Z',
                 flags: [],
                 state: 'ACTIVE',
                 status: 'SUCCESS',
-                aoiName: '西长安街街道'
+                aoiName: 'HD Donut'
             }
         ])
         cy.waitForRenderComplete()
 
-        cy.get('.parent-computation').eq(0).click()
-        cy.wait('@getGeoJsonComputationJinrongjie')
+        cy.contains('.parent-computation', 'HD Donut').click()
+        cy.wait('@getHdDonutComputation')
         cy.waitForRenderComplete()
-
         cy.get('.child-computation').eq(0).realHover()
         cy.get('.child-computation').eq(0).find('.layer-pin-btn').eq(0).click()
-        cy.wait('@getGeoJsonJinrongjie')
+        cy.wait('@getHdDonutPoints')
         cy.waitForRenderComplete()
 
         cy.get('button.back-btn').click()
 
-        cy.get('.parent-computation').eq(1).click()
-        cy.wait('@getGeoJsonComputationWestChangan')
+        cy.contains('.parent-computation', 'Neuenheim Square').click()
+        cy.wait('@getNeuenheimSquareComputation')
         cy.waitForRenderComplete()
+
         cy.get('.child-computation').eq(0).realHover()
         cy.get('.child-computation').eq(0).find('.layer-pin-btn').eq(0).click()
-        cy.wait('@getGeoJsonWestChangan')
+        cy.wait('@getNeuenheimSquarePoints')
         cy.waitForRenderComplete()
 
         cy.get('.maplibregl-layer-controls .map-layer').should('have.length', 2)
 
-        // TODO: add snapshot comparison
+        cy.compareSnapshot('two-pinned-artifacts', 0.02)
     })
 
     it('should display checkboxes for each category in case of vector artifacts with discrete legend ', () => {

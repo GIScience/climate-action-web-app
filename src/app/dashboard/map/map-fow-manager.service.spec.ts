@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing'
-import type { Feature as GeoJSONFeature } from 'geojson'
-import type { GeoJSONSource, Map as MaplibreMap, Source } from 'maplibre-gl'
+import bbox from '@turf/bbox'
+import type { Feature as GeoJSONFeature, MultiPolygon } from 'geojson'
+import type { GeoJSONSource, GeoJSONSourceSpecification, Map as MaplibreMap, Source } from 'maplibre-gl'
 import { Mocked } from 'vitest'
 import { MapFoWManagerService } from './map-fow-manager.service'
 
@@ -126,6 +127,37 @@ describe('MapFoWManagerService', () => {
             service.addGeometry(asMap(mockMap), 'id-2', feature2, 'pinned')
 
             expect(mockSource.setData).toHaveBeenCalled()
+        })
+
+        it('should fog holes in an area, but not another area inside such a hole', () => {
+            const square = (min: number, max: number) => [
+                [min, min],
+                [max, min],
+                [max, max],
+                [min, max],
+                [min, min]
+            ]
+
+            service.setGeometriesByType(asMap(mockMap), 'pinned', [
+                createMockFeature([square(0, 10), square(2, 8)]),
+                createMockFeature([square(4, 6)])
+            ])
+
+            const fowSource = mockMap.addSource.mock.calls.find(([id]) => id === 'fow-source')?.[1]
+            const fow = (fowSource as GeoJSONSourceSpecification).data as GeoJSONFeature<MultiPolygon>
+            const ringExtents = fow.geometry.coordinates.map(polygon =>
+                polygon.map(ring => bbox({ type: 'Polygon', coordinates: [ring] }))
+            )
+            expect(ringExtents).toEqual([
+                [
+                    [-180, -90, 180, 90],
+                    [0, 0, 10, 10]
+                ],
+                [
+                    [2, 2, 8, 8],
+                    [4, 4, 6, 6]
+                ]
+            ])
         })
 
         it('should store geometries with correct type', () => {

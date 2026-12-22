@@ -1,12 +1,18 @@
 import { Injectable } from '@angular/core'
 import { MapGeoJsonUtils } from '@app/dashboard/map/utils/map-geojson.utils'
-import mask from '@turf/mask'
-import type { Feature as GeoJSONFeature, MultiPolygon, Polygon, Position } from 'geojson'
+import type { Feature as GeoJSONFeature, MultiPolygon, Polygon } from 'geojson'
 import type { GeoJSONSource, Map as MaplibreMap } from 'maplibre-gl'
-import { union as polyclipUnion } from 'polyclip-ts'
+import { difference, type Geom as PolyclipGeom } from 'polyclip-ts'
 
-type PolyclipRing = [number, number][]
-type PolyclipPolygon = PolyclipRing[]
+const WORLD: PolyclipGeom = [
+    [
+        [-180, -90],
+        [180, -90],
+        [180, 90],
+        [-180, 90],
+        [-180, -90]
+    ]
+]
 
 export type FoWGeometryType = 'focused' | 'pinned' | 'constraint'
 
@@ -106,50 +112,14 @@ export class MapFoWManagerService {
 
         if (polygons.length === 0) return
 
-        // Extract polygon coordinates for polyclip-ts
-        const polyclipPolygons: PolyclipPolygon[] = polygons.flatMap(
-            feature => MapGeoJsonUtils.toMultiPolygon(feature.geometry).coordinates as PolyclipPolygon[]
-        )
-
-        // Union all polygons - polyclip detects enclosed regions and creates holes
-        const unionResult = polyclipUnion(polyclipPolygons[0], ...polyclipPolygons.slice(1))
-
-        // Separate outer rings and holes from the union result
-        const outerRings: Position[][] = []
-        const holeRings: Position[][] = []
-
-        for (const polygon of unionResult) {
-            if (polygon.length > 0) {
-                outerRings.push(polygon[0] as Position[])
-                for (let i = 1; i < polygon.length; i++) {
-                    holeRings.push(polygon[i] as Position[])
-                }
-            }
-        }
-
-        // Create the base mask from outer rings only
-        const outerOnlyFeature: GeoJSONFeature<MultiPolygon> = {
+        // The fog is everything outside the polygons, including any holes in or gaps enclosed by them.
+        const fowFeature: GeoJSONFeature<MultiPolygon> = {
             type: 'Feature',
-            geometry: { type: 'MultiPolygon', coordinates: outerRings.map(r => [r]) },
+            geometry: {
+                type: 'MultiPolygon',
+                coordinates: difference(WORLD, ...polygons.map(p => p.geometry.coordinates as PolyclipGeom))
+            },
             properties: {}
-        }
-
-        let fowFeature: GeoJSONFeature<Polygon | MultiPolygon> = mask(outerOnlyFeature)
-
-        // Add holes back as fog areas by unioning them with the mask
-        if (holeRings.length > 0) {
-            const holePolygons: PolyclipPolygon[] = holeRings.map(ring => [ring] as PolyclipPolygon)
-            const maskPolygons: PolyclipPolygon[] =
-                fowFeature.geometry.type === 'Polygon'
-                    ? [fowFeature.geometry.coordinates as PolyclipPolygon]
-                    : (fowFeature.geometry.coordinates as PolyclipPolygon[])
-            const allPolygons = [...maskPolygons, ...holePolygons]
-            const fogUnion = polyclipUnion(allPolygons[0], ...allPolygons.slice(1))
-            fowFeature = {
-                type: 'Feature',
-                geometry: { type: 'MultiPolygon', coordinates: fogUnion as Position[][][] },
-                properties: {}
-            }
         }
 
         const source = map.getSource(this.SOURCE_ID) as GeoJSONSource | undefined

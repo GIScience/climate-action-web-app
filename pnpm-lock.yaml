@@ -245,9 +245,6 @@ importers:
       '@turf/distance':
         specifier: ^7.3.4
         version: 7.5.1
-      '@turf/mask':
-        specifier: ^7.3.1
-        version: 7.5.1
       '@versatiles/style':
         specifier: ^9.0.0
         version: 9.1.3(maplibre-gl@6.21.0)
@@ -1950,9 +1947,6 @@ packages:
 
   '@turf/jsts@2.7.2':
     resolution: {integrity: sha512-zAezGlwWHPyU0zxwcX2wQY3RkRpwuoBmhhNE9HY9kWhFDkCxZ3aWK5URKwa/SWKJbj9aztO+8vtdiBA28KVJFg==}
-
-  '@turf/mask@7.5.1':
-    resolution: {integrity: sha512-JTeTWxzt1kX6jYl/WXQuNb5A1IPYkBg6hUqufJpTE9kvKvLtloYhUcaIn72qk/fIfmzSJBqGWfldAfJEUmMbNA==}
 
   '@turf/meta@7.5.1':
     resolution: {integrity: sha512-yx99toFmfcnE8QR6hPHY5PD8h2dPjZnljbWSxqPqeH/lB3lyGPVDtMLCxAkVk2j0nhktPJkszQinti5T6A2fMg==}
@@ -6017,14 +6011,6 @@ snapshots:
   '@turf/jsts@2.7.2':
     dependencies:
       jsts: 2.7.1
-
-  '@turf/mask@7.5.1':
-    dependencies:
-      '@turf/clone': 7.5.1
-      '@turf/helpers': 7.5.1
-      '@types/geojson': 7946.0.16
-      polyclip-ts: 0.16.8
-      tslib: 2.9.1
 
   '@turf/meta@7.5.1':
     dependencies:
