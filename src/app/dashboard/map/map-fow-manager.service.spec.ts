@@ -6,18 +6,22 @@ import { Mocked } from 'vitest'
 import { MapFoWManagerService } from './map-fow-manager.service'
 
 describe('MapFoWManagerService', () => {
-    // `on` is simplified: maplibre's overloads don't type-check under vitest's Mocked<>
+    // `on` and `setPaintProperty` are simplified: maplibre's typings don't type-check under vitest's Mocked<>
     type MockMap = Pick<
         MaplibreMap,
         | 'isStyleLoaded'
         | 'getSource'
         | 'addSource'
         | 'getLayer'
+        | 'getLayersOrder'
         | 'addLayer'
         | 'removeLayer'
         | 'removeSource'
         | 'moveLayer'
-    > & { on: (type: string, ...args: unknown[]) => MaplibreMap }
+    > & {
+        on: (type: string, ...args: unknown[]) => MaplibreMap
+        setPaintProperty: (layerId: string, name: string, value: unknown) => MaplibreMap
+    }
     type MapLayer = NonNullable<ReturnType<MaplibreMap['getLayer']>>
 
     let service: MapFoWManagerService
@@ -55,7 +59,9 @@ describe('MapFoWManagerService', () => {
         getSource: vi.fn().mockReturnValue(undefined),
         addSource: vi.fn(),
         getLayer: vi.fn().mockReturnValue(undefined),
+        getLayersOrder: vi.fn().mockReturnValue([]),
         addLayer: vi.fn(),
+        setPaintProperty: vi.fn(),
         removeLayer: vi.fn(),
         removeSource: vi.fn(),
         moveLayer: vi.fn()

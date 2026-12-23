@@ -10,6 +10,7 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 ### Changed
 
 - Updated Angular (and associated libraries) to v22
+- Fog of War is now a light veil with a white outline on the satellite basemap, so that the area in focus stands out there as well ([#538](https://gitlab.heigit.org/climate-action/web-app/-/issues/538))
 
 ## [4.0.0](https://gitlab.heigit.org/climate-action/web-app/-/releases/4.0.0) - 2026-11-19
 

@@ -76,8 +76,8 @@ const BOUNDARY_LAYER_BASE = {
     minzoom: BOUNDARY_LAYER_MIN_ZOOM
 } as const
 
-const CASING_PAINT = { 'line-color': '#ffffff', 'line-width': 4, 'line-opacity': 0.7 }
-const LINE_PAINT = { 'line-color': '#3388ff', 'line-width': 2, 'line-opacity': 0.9 }
+export const CASING_PAINT = { 'line-color': '#ffffff', 'line-width': 4, 'line-opacity': 0.7 }
+export const LINE_PAINT = { 'line-color': '#3388ff', 'line-width': 2, 'line-opacity': 0.9 }
 
 // Boundary layers first so clusters/points render on top of the fills
 const SEARCH_LAYERS: AddLayerObject[] = [

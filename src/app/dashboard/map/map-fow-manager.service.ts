@@ -16,6 +16,9 @@ const WORLD: PolyclipGeom = [
 
 export type FoWGeometryType = 'focused' | 'pinned' | 'constraint'
 
+const PAINT = { fog: 'rgba(51, 51, 51, 0.35)', outline: '#666' }
+const IMAGERY_PAINT = { fog: 'rgba(255, 255, 255, 0.4)', outline: '#fff' }
+
 interface FoWGeometry {
     geometry: GeoJSONFeature
     type: FoWGeometryType
@@ -130,14 +133,7 @@ export class MapFoWManagerService {
         }
 
         if (!map.getLayer(this.LAYER_ID)) {
-            map.addLayer({
-                id: this.LAYER_ID,
-                type: 'fill',
-                source: this.SOURCE_ID,
-                paint: {
-                    'fill-color': 'rgba(51, 51, 51, 0.35)'
-                }
-            })
+            map.addLayer({ id: this.LAYER_ID, type: 'fill', source: this.SOURCE_ID })
         }
 
         // Add outline layer for artifact boundaries
@@ -163,7 +159,6 @@ export class MapFoWManagerService {
                 type: 'line',
                 source: this.OUTLINE_SOURCE_ID,
                 paint: {
-                    'line-color': '#666',
                     'line-width': 2,
                     'line-opacity': 0.75,
                     'line-dasharray': [4, 1]
@@ -171,7 +166,17 @@ export class MapFoWManagerService {
             })
         }
 
+        const paint = this.isImageryBasemap(map) ? IMAGERY_PAINT : PAINT
+        map.setPaintProperty(this.LAYER_ID, 'fill-color', paint.fog)
+        map.setPaintProperty(this.OUTLINE_LAYER_ID, 'line-color', paint.outline)
+
         map.moveLayer(this.LAYER_ID)
         map.moveLayer(this.OUTLINE_LAYER_ID)
+    }
+
+    // Only the satellite basemap has a raster layer as its bottom-most layer
+    private isImageryBasemap(map: MaplibreMap): boolean {
+        const bottomLayerId = map.getLayersOrder().at(0)
+        return bottomLayerId !== undefined && map.getLayer(bottomLayerId)?.type === 'raster'
     }
 }

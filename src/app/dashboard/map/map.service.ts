@@ -37,7 +37,7 @@ import { PluginService } from '../plugin/plugin.service'
 import { MapArtifactLayer, MapArtifactManagerService } from './map-artifact-manager.service'
 import { MapDrawingService } from './map-drawing.service'
 import { FoWGeometryType, MapFoWManagerService } from './map-fow-manager.service'
-import { MapSearchManagerService } from './map-search-manager.service'
+import { CASING_PAINT, LINE_PAINT, MapSearchManagerService } from './map-search-manager.service'
 import { RegionChoiceDialogComponent, RegionChoiceOption } from './region-choice-dialog/region-choice-dialog.component'
 import { MapCameraUtils } from './utils/map-camera.utils'
 import { MapControlsUtils } from './utils/map-controls.utils'
@@ -343,6 +343,7 @@ export class MapService {
             selectedRegions: {
                 sourceId: 'selected-regions',
                 fillLayerId: 'selected-regions-fill',
+                casingLayerId: 'selected-regions-casing',
                 outlineLayerId: 'selected-regions-outline'
             }
         }
@@ -437,19 +438,30 @@ export class MapService {
             id: layers.selectedRegions.fillLayerId,
             type: 'fill',
             source: layers.selectedRegions.sourceId,
-            paint: { 'fill-color': 'rgba(0, 0, 255, 0.1)', 'fill-outline-color': 'rgba(0, 0, 255, 0.7)' }
+            paint: { 'fill-color': '#3388ff', 'fill-opacity': 0.2 }
+        })
+
+        this.map.addLayer({
+            id: layers.selectedRegions.casingLayerId,
+            type: 'line',
+            source: layers.selectedRegions.sourceId,
+            paint: CASING_PAINT
         })
 
         this.map.addLayer({
             id: layers.selectedRegions.outlineLayerId,
             type: 'line',
             source: layers.selectedRegions.sourceId,
-            paint: { 'line-color': 'rgba(0, 0, 255, 0.7)', 'line-width': 2 }
+            paint: LINE_PAINT
         })
 
         this.selectedRegionLayer = {
             sourceId: layers.selectedRegions.sourceId,
-            layerIds: [layers.selectedRegions.fillLayerId, layers.selectedRegions.outlineLayerId],
+            layerIds: [
+                layers.selectedRegions.fillLayerId,
+                layers.selectedRegions.casingLayerId,
+                layers.selectedRegions.outlineLayerId
+            ],
             name: 'Selected Regions'
         }
 
