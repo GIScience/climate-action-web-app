@@ -7,6 +7,10 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 
 ## [Unreleased](https://gitlab.heigit.org/climate-action/web-app/-/compare/4.0.0...main)
 
+### Fixed
+
+- Guest walkthrough no longer stalls midway if the Bookmarks tab was last active ([#556](https://gitlab.heigit.org/climate-action/web-app/-/issues/556))
+
 ### Changed
 
 - Updated Angular (and associated libraries) to v22

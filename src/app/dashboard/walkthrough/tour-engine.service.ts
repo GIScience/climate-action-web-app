@@ -120,6 +120,7 @@ export class TourEngine {
 
     private async driveFromStart() {
         this.tourStepsService.cleanupEventHandlers()
+        this.storageService.saveActiveTab('discover')
         this.dashboardService.clearDashboardState()
         await this.router.navigate(['/dashboard'])
 

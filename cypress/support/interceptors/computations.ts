@@ -153,6 +153,26 @@ export const mockPluginHiWalkComputation = () =>
         artifact_errors: {}
     })
 
+export const mockHiWalkSearch = () => {
+    cy.intercept(`**/${cypressEnvironment.apiBasePath}/computation/search?*plugin_id=hiwalk*`, {
+        body: {
+            items: [
+                {
+                    correlation_uuid: HIWALK_UUID,
+                    request_ts: '2025-06-10T12:26:34.929303',
+                    plugin_id: 'hiwalk',
+                    aoi_name: 'Ventotene',
+                    language: 'en'
+                }
+            ],
+            current_page: null,
+            current_page_backwards: null,
+            previous_page: null,
+            next_page: null
+        }
+    }).as('getHiWalkSearch')
+}
+
 const BLUEPRINT_UUID = '8649e714-f29d-423f-85ce-cd55f4e5022a'
 const BLUEPRINT_TABLE = '2b983131-5bf9-4cdb-9c36-f6e910817407_table.csv'
 
